@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Memory Match Online Free — FreePlay Hub</title>
+<meta name="description" content="Play Memory Match online free. Flip cards, find pairs, train your brain. Free HTML5 memory game.">
+<meta name="keywords" content="memory match, memory game, card matching, free online games">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.mem{background:#0a0e1a;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#e8ecf7;font-family:system-ui,sans-serif;padding:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(360px,92vw)}
+.card{aspect-ratio:1;border-radius:10px;background:#2d3555;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.8rem;user-select:none;transition:transform .15s,background .15s}
+.card.flipped,.card.matched{background:#6c8cff}
+.card.matched{background:#3dd68c;cursor:default}
+</style>
+</head>
+<body>
+<header class="site-header"><nav class="nav">
+<a class="logo" href="../index.html">Free<span>Play</span> Hub</a>
+<div class="nav-links"><a href="../index.html">Games</a><a href="../guides/">Guides</a><a href="../about.html">About</a></div>
+</nav></header>
+<main class="play-wrap">
+<h1>Memory Match</h1>
+<p class="play-meta">Find all matching pairs · Tap or click cards · Self-hosted HTML5</p>
+<div class="ad-slot"><span>Advertisement placeholder</span></div>
+<div class="game-frame-wrap"><div class="game-root mem">
+  <div class="hud" style="display:flex;gap:16px;font-weight:700"><span>Moves: <b id="moves">0</b></span><span>Pairs: <b id="pairs">0</b>/8</span></div>
+  <div class="grid" id="grid"></div>
+  <p id="msg" style="min-height:1.2em"></p>
+  <button class="btn" id="restart" type="button">New Game</button>
+</div></div>
+<div class="play-actions"><a class="btn btn-secondary" href="../index.html">← All Games</a></div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><p>© 2026 FreePlay Hub</p><div class="footer-links"><a href="../privacy.html">Privacy</a><a href="../about.html">About</a></div></div></footer>
+<script>
+(() => {
+  const icons = ['🍎','🍌','🍇','🍊','🍓','🍉','🥝','🍑'];
+  let cards, flipped, lock, moves, pairs;
+  const grid = document.getElementById('grid');
+  function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+  function reset(){
+    cards = shuffle([...icons, ...icons]); flipped=[]; lock=false; moves=0; pairs=0;
+    document.getElementById('moves').textContent=0;
+    document.getElementById('pairs').textContent=0;
+    document.getElementById('msg').textContent='';
+    grid.innerHTML='';
+    cards.forEach((icon,i)=>{
+      const el=document.createElement('div');
+      el.className='card'; el.dataset.i=i; el.textContent='❓';
+      el.onclick=()=>flip(i,el);
+      grid.appendChild(el);
+    });
+  }
+  function flip(i,el){
+    if(lock||el.classList.contains('flipped')||el.classList.contains('matched')) return;
+    el.classList.add('flipped'); el.textContent=cards[i];
+    flipped.push({i,el});
+    if(flipped.length<2) return;
+    moves++; document.getElementById('moves').textContent=moves;
+    const [a,b]=flipped;
+    if(cards[a.i]===cards[b.i]){
+      a.el.classList.add('matched'); b.el.classList.add('matched');
+      pairs++; document.getElementById('pairs').textContent=pairs;
+      flipped=[]; if(pairs===8) document.getElementById('msg').textContent='Nice! All pairs found.';
+    } else {
+      lock=true;
+      setTimeout(()=>{ a.el.classList.remove('flipped'); b.el.classList.remove('flipped'); a.el.textContent='❓'; b.el.textContent='❓'; flipped=[]; lock=false; }, 650);
+    }
+  }
+  document.getElementById('restart').onclick=reset; reset();
+})();
+</script>
+</body></html>

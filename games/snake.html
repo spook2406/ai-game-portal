@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Snake Online Free — FreePlay Hub</title>
+<meta name="description" content="Play classic Snake online free in your browser. No download. Mobile-friendly HTML5 Snake game.">
+<meta name="keywords" content="snake game, play snake online, free snake, HTML5 snake">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.snake-ui{background:#0a0e1a;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#e8ecf7;font-family:system-ui,sans-serif}
+#board{background:#111827;border:2px solid #6c8cff;border-radius:8px;max-width:100%;touch-action:none}
+.hud{display:flex;gap:20px;font-weight:700}
+.ctrl{display:grid;grid-template-columns:repeat(3,56px);gap:6px;margin-top:6px}
+.ctrl button{height:48px;border:0;border-radius:10px;background:#2d3555;color:#fff;font-size:1.2rem;cursor:pointer}
+.ctrl .empty{visibility:hidden}
+</style>
+</head>
+<body>
+<header class="site-header"><nav class="nav">
+<a class="logo" href="../index.html">Free<span>Play</span> Hub</a>
+<div class="nav-links"><a href="../index.html">Games</a><a href="../guides/">Guides</a><a href="../about.html">About</a></div>
+</nav></header>
+<main class="play-wrap">
+<h1>Snake</h1>
+<p class="play-meta">Classic arcade Snake · Use arrow keys or on-screen buttons · Self-hosted HTML5</p>
+<div class="ad-slot"><!-- AdSense slot: game-top --><span>Advertisement placeholder</span></div>
+<div class="game-frame-wrap"><div class="game-root snake-ui">
+  <div class="hud"><span>Score: <b id="score">0</b></span><span>Best: <b id="best">0</b></span></div>
+  <canvas id="board" width="400" height="400"></canvas>
+  <p style="font-size:.85rem;opacity:.7">Eat the food. Don't hit walls or yourself.</p>
+  <div class="ctrl">
+    <span class="empty"></span><button type="button" data-d="up">▲</button><span class="empty"></span>
+    <button type="button" data-d="left">◀</button><button type="button" data-d="down">▼</button><button type="button" data-d="right">▶</button>
+  </div>
+  <button class="btn" id="restart" type="button" style="margin-top:8px">Restart</button>
+</div></div>
+<div class="play-actions"><a class="btn btn-secondary" href="../index.html">← All Games</a><a class="btn btn-secondary" href="../guides/how-to-play-snake.html">How to Play</a></div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><p>© 2026 FreePlay Hub</p><div class="footer-links"><a href="../privacy.html">Privacy</a><a href="../about.html">About</a></div></div></footer>
+<script>
+(() => {
+  const canvas = document.getElementById('board');
+  const ctx = canvas.getContext('2d');
+  const N = 20, CELL = canvas.width / N;
+  let snake, dir, nextDir, food, score, alive, timer;
+  const bestKey = 'fph_snake_best';
+  document.getElementById('best').textContent = localStorage.getItem(bestKey) || 0;
+  function reset() {
+    snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+    dir = nextDir = {x:1,y:0}; score = 0; alive = true;
+    document.getElementById('score').textContent = 0;
+    placeFood(); draw();
+    clearInterval(timer); timer = setInterval(tick, 110);
+  }
+  function placeFood() {
+    do { food = {x: Math.floor(Math.random()*N), y: Math.floor(Math.random()*N)}; }
+    while (snake.some(s => s.x===food.x && s.y===food.y));
+  }
+  function tick() {
+    if (!alive) return;
+    dir = nextDir;
+    const head = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
+    if (head.x<0||head.y<0||head.x>=N||head.y>=N||snake.some(s=>s.x===head.x&&s.y===head.y)) {
+      alive = false; draw(true); return;
+    }
+    snake.unshift(head);
+    if (head.x===food.x && head.y===food.y) {
+      score++; document.getElementById('score').textContent = score;
+      const b = Math.max(score, +(localStorage.getItem(bestKey)||0));
+      localStorage.setItem(bestKey, b); document.getElementById('best').textContent = b;
+      placeFood();
+    } else snake.pop();
+    draw();
+  }
+  function draw(dead) {
+    ctx.fillStyle = '#111827'; ctx.fillRect(0,0,canvas.width,canvas.height);
+    for (let i=0;i<N;i++) for (let j=0;j<N;j++) {
+      if ((i+j)%2===0) { ctx.fillStyle='#152033'; ctx.fillRect(i*CELL,j*CELL,CELL,CELL); }
+    }
+    ctx.fillStyle = '#ff6b9d';
+    ctx.beginPath(); ctx.roundRect(food.x*CELL+2, food.y*CELL+2, CELL-4, CELL-4, 4); ctx.fill();
+    snake.forEach((s,i)=>{
+      ctx.fillStyle = i===0 ? '#6c8cff' : '#3dd68c';
+      ctx.fillRect(s.x*CELL+1, s.y*CELL+1, CELL-2, CELL-2);
+    });
+    if (dead) {
+      ctx.fillStyle='rgba(0,0,0,.55)'; ctx.fillRect(0,0,canvas.width,canvas.height);
+      ctx.fillStyle='#fff'; ctx.font='bold 28px system-ui'; ctx.textAlign='center';
+      ctx.fillText('Game Over', canvas.width/2, canvas.height/2);
+    }
+  }
+  const map = {ArrowUp:{x:0,y:-1},ArrowDown:{x:0,y:1},ArrowLeft:{x:-1,y:0},ArrowRight:{x:1,y:0},
+    w:{x:0,y:-1},s:{x:0,y:1},a:{x:-1,y:0},d:{x:1,y:0}};
+  function setDir(nd){ if (nd.x+dir.x===0 && nd.y+dir.y===0) return; nextDir = nd; }
+  window.addEventListener('keydown', e => {
+    const k = e.key.length===1 ? e.key.toLowerCase() : e.key;
+    if (map[k]) { e.preventDefault(); setDir(map[k]); }
+  });
+  document.querySelectorAll('.ctrl button').forEach(b => b.addEventListener('click', () => {
+    const d = {up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}}[b.dataset.d];
+    setDir(d);
+  }));
+  document.getElementById('restart').onclick = reset;
+  reset();
+})();
+</script>
+</body></html>

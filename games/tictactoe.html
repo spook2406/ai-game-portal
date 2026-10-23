@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Tic-Tac-Toe Online Free — FreePlay Hub</title>
+<meta name="description" content="Play Tic-Tac-Toe online free vs a simple AI. Classic X and O puzzle in your browser.">
+<meta name="keywords" content="tic tac toe, noughts and crosses, play tic tac toe online, free">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.ttt{background:#0a0e1a;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#e8ecf7;font-family:system-ui,sans-serif;padding:12px}
+.board{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(300px,85vw)}
+.cell{aspect-ratio:1;background:#232941;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:800;cursor:pointer;border:2px solid #2d3555;user-select:none}
+.cell:hover{background:#2d3555}
+.cell.x{color:#6c8cff}.cell.o{color:#ff6b9d}
+</style>
+</head>
+<body>
+<header class="site-header"><nav class="nav">
+<a class="logo" href="../index.html">Free<span>Play</span> Hub</a>
+<div class="nav-links"><a href="../index.html">Games</a><a href="../guides/">Guides</a><a href="../about.html">About</a></div>
+</nav></header>
+<main class="play-wrap">
+<h1>Tic-Tac-Toe</h1>
+<p class="play-meta">You are X · Beat a simple AI · Self-hosted HTML5</p>
+<div class="ad-slot"><span>Advertisement placeholder</span></div>
+<div class="game-frame-wrap"><div class="game-root ttt">
+  <p id="status" style="font-weight:700">Your turn (X)</p>
+  <div class="board" id="board"></div>
+  <button class="btn" id="restart" type="button">New Game</button>
+</div></div>
+<div class="play-actions"><a class="btn btn-secondary" href="../index.html">← All Games</a></div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><p>© 2026 FreePlay Hub</p><div class="footer-links"><a href="../privacy.html">Privacy</a><a href="../about.html">About</a></div></div></footer>
+<script>
+(() => {
+  let cells, over;
+  const board=document.getElementById('board'), status=document.getElementById('status');
+  const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  function winner(b){ for(const [a,c,d] of wins) if(b[a]&&b[a]===b[c]&&b[a]===b[d]) return b[a]; return b.every(Boolean)?'draw':null; }
+  function aiMove(){
+    const empties=cells.map((v,i)=>v?null:i).filter(v=>v!==null);
+    // win / block / center / random
+    for(const p of ['O','X']){
+      for(const i of empties){ const t=cells.slice(); t[i]=p; if(winner(t)===p) return i; }
+    }
+    if(empties.includes(4)) return 4;
+    return empties[Math.floor(Math.random()*empties.length)];
+  }
+  function render(){
+    board.innerHTML='';
+    cells.forEach((v,i)=>{
+      const d=document.createElement('div');
+      d.className='cell'+(v==='X'?' x':v==='O'?' o':'');
+      d.textContent=v||'';
+      d.onclick=()=>play(i);
+      board.appendChild(d);
+    });
+  }
+  function play(i){
+    if(over||cells[i]) return;
+    cells[i]='X';
+    let w=winner(cells);
+    if(w){ end(w); render(); return; }
+    const ai=aiMove(); if(ai!==undefined) cells[ai]='O';
+    w=winner(cells); if(w) end(w); else status.textContent='Your turn (X)';
+    render();
+  }
+  function end(w){
+    over=true;
+    status.textContent=w==='draw'?'Draw!':w==='X'?'You win!':'AI wins!';
+  }
+  function reset(){ cells=Array(9).fill(''); over=false; status.textContent='Your turn (X)'; render(); }
+  document.getElementById('restart').onclick=reset; reset();
+})();
+</script>
+</body></html>

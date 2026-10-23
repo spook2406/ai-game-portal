@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play Whack-a-Mole Online Free — FreePlay Hub</title>
+<meta name="description" content="Play Whack-a-Mole online free. Tap the moles before they hide. Fun HTML5 reflex game.">
+<meta name="keywords" content="whack a mole, mole game, free online games, reflex game">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.wm{background:#0a0e1a;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#e8ecf7;font-family:system-ui,sans-serif;padding:12px}
+.holes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(360px,92vw)}
+.hole{aspect-ratio:1;background:#1a2035;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:2.4rem;border:3px solid #2d3555;user-select:none;transition:transform .1s}
+.hole.up{border-color:#3dd68c;background:#243048}
+.hole:active{transform:scale(.94)}
+</style>
+</head>
+<body>
+<header class="site-header"><nav class="nav">
+<a class="logo" href="../index.html">Free<span>Play</span> Hub</a>
+<div class="nav-links"><a href="../index.html">Games</a><a href="../guides/">Guides</a><a href="../about.html">About</a></div>
+</nav></header>
+<main class="play-wrap">
+<h1>Whack-a-Mole</h1>
+<p class="play-meta">30-second reflex challenge · Tap moles as they pop up · Self-hosted HTML5</p>
+<div class="ad-slot"><span>Advertisement placeholder</span></div>
+<div class="game-frame-wrap"><div class="game-root wm">
+  <div style="font-weight:700;display:flex;gap:18px"><span>Score: <b id="score">0</b></span><span>Time: <b id="time">30</b>s</span></div>
+  <div class="holes" id="holes"></div>
+  <p id="msg" style="min-height:1.2em"></p>
+  <button class="btn" id="start" type="button">Start</button>
+</div></div>
+<div class="play-actions"><a class="btn btn-secondary" href="../index.html">← All Games</a></div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><p>© 2026 FreePlay Hub</p><div class="footer-links"><a href="../privacy.html">Privacy</a><a href="../about.html">About</a></div></div></footer>
+<script>
+(() => {
+  const holesEl=document.getElementById('holes');
+  const holes=[];
+  for(let i=0;i<9;i++){ const d=document.createElement('div'); d.className='hole'; d.textContent='🕳️'; holesEl.appendChild(d); holes.push(d); }
+  let score=0, time=30, active=-1, timer, popTimer, playing=false;
+  function clearMole(){ if(active>=0){ holes[active].classList.remove('up'); holes[active].textContent='🕳️'; active=-1; } }
+  function pop(){
+    if(!playing) return; clearMole();
+    active=Math.floor(Math.random()*9);
+    holes[active].classList.add('up'); holes[active].textContent='🐹';
+    popTimer=setTimeout(()=>{ clearMole(); if(playing) pop(); }, 700+Math.random()*500);
+  }
+  holes.forEach((h,i)=>h.addEventListener('click',()=>{
+    if(!playing||i!==active) return;
+    score++; document.getElementById('score').textContent=score;
+    clearMole(); clearTimeout(popTimer); pop();
+  }));
+  function start(){
+    score=0; time=30; playing=true;
+    document.getElementById('score').textContent=0;
+    document.getElementById('time').textContent=30;
+    document.getElementById('msg').textContent='';
+    document.getElementById('start').textContent='Restart';
+    clearInterval(timer); clearTimeout(popTimer); clearMole();
+    timer=setInterval(()=>{
+      time--; document.getElementById('time').textContent=time;
+      if(time<=0){ playing=false; clearInterval(timer); clearTimeout(popTimer); clearMole();
+        document.getElementById('msg').textContent='Time\'s up! Score: '+score; }
+    },1000);
+    pop();
+  }
+  document.getElementById('start').onclick=start;
+})();
+</script>
+</body></html>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://spook2406.github.io/ai-game-portal/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://spook2406.github.io/ai-game-portal/games/snake.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spook2406.github.io/ai-game-portal/games/2048.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spook2406.github.io/ai-game-portal/games/memory.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spook2406.github.io/ai-game-portal/games/breakout.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spook2406.github.io/ai-game-portal/games/whack.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spook2406.github.io/ai-game-portal/games/tictactoe.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://spook2406.github.io/ai-game-portal/guides/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spook2406.github.io/ai-game-portal/guides/how-to-play-snake.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spook2406.github.io/ai-game-portal/guides/2048-tips.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spook2406.github.io/ai-game-portal/guides/best-free-online-games.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://spook2406.github.io/ai-game-portal/about.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://spook2406.github.io/ai-game-portal/privacy.html</loc><changefreq>yearly</changefreq><priority>0.4</priority></url>
+</urlset>
