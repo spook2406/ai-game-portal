@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tic-Tac-Toe Strategy: How to Win (and Never Lose) | FreePlay Hub</title>
+<meta name="description" content="Tic-tac-toe strategy that works: the 8-step move priority, forks, best openings for X and O, the traps to avoid, and how to beat our free online tic-tac-toe AI.">
+<link rel="canonical" href="https://spook2406.github.io/ai-game-portal/guides/tic-tac-toe-strategy.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tic-Tac-Toe Strategy: How to Win (and Never Lose)">
+<meta property="og:description" content="The move priority strong players use, the best openings, and a tested plan for beating our tic-tac-toe AI.">
+<meta property="og:url" content="https://spook2406.github.io/ai-game-portal/guides/tic-tac-toe-strategy.html">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Tic-Tac-Toe Strategy: How to Win (and Never Lose)","datePublished":"2026-10-24","dateModified":"2026-10-24","author":{"@type":"Organization","name":"FreePlay Hub"},"publisher":{"@type":"Organization","name":"FreePlay Hub"},"mainEntityOfPage":"https://spook2406.github.io/ai-game-portal/guides/tic-tac-toe-strategy.html"}
+</script>
+<link rel="stylesheet" href="../css/style.css">
+<style>.grid3{display:inline-grid;grid-template-columns:repeat(3,2.2em);gap:3px;font-family:monospace;font-weight:700;margin:8px 0}.grid3 span{background:#232941;color:#e8ecf7;text-align:center;line-height:2.2em;border-radius:4px}</style>
+</head>
+<body>
+<header class="site-header"><nav class="nav">
+<a class="logo" href="../index.html">Free<span>Play</span> Hub</a>
+<div class="nav-links"><a href="../index.html">Games</a><a href="./">Guides</a><a href="../about.html">About</a></div>
+</nav></header>
+<article class="article">
+  <h1>Tic-Tac-Toe Strategy: How to Win (and Never Lose)</h1>
+  <p class="meta">Guide · ~6 min read · Updated Oct 2026</p>
+  <div class="ad-slot"><span>Advertisement placeholder</span></div>
+
+  <p>Tic-tac-toe is a solved game. If both players make the best move every turn, every game ends in a draw. That sounds like bad news if you want to win, but it actually tells you something useful: you can learn to <strong>never lose</strong>, and almost every win you get will come from an opponent's mistake that you set up on purpose. This guide covers the move order strong players follow, the best openings for X and O, the traps that catch casual players, and a tested plan for beating the computer in our <a href="../games/tictactoe.html">free online Tic-Tac-Toe</a>.</p>
+
+  <h2>The board in one minute</h2>
+  <p>The 3×3 board has nine squares but only three kinds of square: the <strong>center</strong>, the four <strong>corners</strong>, and the four <strong>edges</strong> (the middle of each side). There are eight winning lines: three rows, three columns, and two diagonals. The center sits on four of those lines, each corner sits on three, and each edge sits on only two. That is the whole reason the center and corners are stronger squares than the edges: they take part in more lines, so they create more threats.</p>
+
+  <h2>The 8-step move priority</h2>
+  <p>A classic rule set, used in Newell and Simon's 1972 tic-tac-toe program, plays perfectly if you go down this list every turn and take the first move that applies:</p>
+  <ol>
+    <li><strong>Win.</strong> If you have two in a line and the third square is empty, take it.</li>
+    <li><strong>Block.</strong> If your opponent has two in a line with the third square empty, take that square.</li>
+    <li><strong>Fork.</strong> Make a move that creates two winning threats at once. Your opponent can only block one.</li>
+    <li><strong>Block a fork.</strong> If your opponent can fork next turn, stop it, ideally by making a two-in-a-row of your own that forces them to answer you instead.</li>
+    <li><strong>Center.</strong> Take the center if it is free.</li>
+    <li><strong>Opposite corner.</strong> If your opponent holds a corner, take the corner diagonally across from it.</li>
+    <li><strong>Empty corner.</strong> Take any free corner.</li>
+    <li><strong>Empty edge.</strong> Take any free edge square.</li>
+  </ol>
+  <p>Steps 1 and 2 are what most people already do. Steps 3 and 4 are where games are actually won and lost, so the rest of this guide is mostly about forks.</p>
+
+  <h2>What a fork looks like</h2>
+  <p>A fork is a single move that leaves you two different ways to complete a line. Here X has the center and the top-left corner, O has blocked the diagonal in the bottom-right, and X now plays the left edge:</p>
+  <div class="grid3"><span>X</span><span>O</span><span></span><span>X</span><span>X</span><span></span><span></span><span></span><span>O</span></div>
+  <p>X now threatens the middle row (needs the right edge) <em>and</em> the left column (needs the bottom-left corner). O can block only one, so X wins next turn. Every winning plan in tic-tac-toe is really a plan to reach a position like this.</p>
+
+  <h2>Best strategy when you play X (first)</h2>
+  <p>As the first player you can open in a corner, the center, or an edge. All three are a draw against perfect play, but they differ in how many ways your opponent can go wrong.</p>
+  <ul>
+    <li><strong>Corner opening.</strong> This is the trickiest opening for a human opponent. The only safe reply for O is the center. If O answers with anything else (an edge, or another corner), X can force a win with correct follow-up moves.</li>
+    <li><strong>Center opening.</strong> O must reply in a corner. If O takes an edge instead, X can force a win.</li>
+    <li><strong>Edge opening.</strong> The weakest practical choice. It is still a draw with good play, but it gives O the most comfortable options.</li>
+  </ul>
+  <p>Against people, the corner opening is the classic choice. Against a computer, check how it replies first. As you will see below, our AI's habits make the center the better opening.</p>
+
+  <h2>Best strategy when you play O (second)</h2>
+  <p>O is playing for the draw first and the win only if X slips. Two rules cover almost everything:</p>
+  <ul>
+    <li>If X opens in a <strong>corner</strong>, take the <strong>center</strong>. Any other reply loses to correct play.</li>
+    <li>If X opens in the <strong>center</strong>, take a <strong>corner</strong>. An edge reply lets X build a fork.</li>
+  </ul>
+  <p>Then watch for the famous trap: X holds two opposite corners and you hold the center. Your instinct is to grab a corner, but that lets X fork. The correct move is an <strong>edge</strong>, which makes a two-in-a-row X must block and keeps you safe.</p>
+
+  <h2>Common mistakes that lose games</h2>
+  <ul>
+    <li><strong>Only looking one move ahead.</strong> Checking "can they win next turn?" is not enough. Also ask "can they make two threats next turn?"</li>
+    <li><strong>Grabbing a corner by reflex.</strong> Corners are usually good, except in the opposite-corners trap above.</li>
+    <li><strong>Making a threat that helps your opponent.</strong> Forcing a block is great, unless the square they block with also gives them a fork.</li>
+    <li><strong>Playing too fast.</strong> With only nine squares, it takes two seconds to scan all eight lines before each move. Do it every time.</li>
+  </ul>
+
+  <h2>How to beat the FreePlay Hub tic-tac-toe AI</h2>
+  <p>The computer in our <a href="../games/tictactoe.html">Tic-Tac-Toe game</a> is deliberately simple. You always play X and move first. On its turn the AI follows four rules in order: complete its own line if it can, block your line if it must, take the center if it is free, and otherwise pick a random empty square. It never plans forks and never blocks one in advance, which is exactly the weakness to exploit.</p>
+  <p>We checked every possible game against these rules with a small script. The results:</p>
+  <ul>
+    <li>With best play you can <strong>never lose</strong> to this AI, whichever opening you choose.</li>
+    <li>If you open in the <strong>center</strong>, the AI has to pick a random square, and with best follow-up play you win about <strong>five games out of six</strong>.</li>
+    <li>If you open in a <strong>corner</strong>, the AI always takes the center, and your win rate with best play drops to roughly two in five. Against this particular AI, the center is the stronger opening.</li>
+  </ul>
+  <p><strong>The winning line after an edge reply.</strong> Say you take the center and the AI picks the top edge. Take the top-left corner. That threatens the diagonal, so the AI must block in the bottom-right. Now play the left edge: you threaten both the middle row and the left column (the fork diagram above), and the AI can only stop one. That works the same way for any edge reply, so after a center opening and an edge reply you win every time.</p>
+  <p><strong>After a corner reply.</strong> If the AI answers your center with a corner, take the corner diagonally opposite it. You then win in about two out of three games, depending on where its next random move lands: look for a square that gives you two open lines at once and take it.</p>
+
+  <h2>Quick practice plan</h2>
+  <ol>
+    <li>Play five games opening in the center and practise spotting the fork move.</li>
+    <li>Play five games opening in a corner and notice how the AI's center reply makes it harder.</li>
+    <li>Before every move, scan all eight lines: your threats, then the AI's.</li>
+  </ol>
+  <p>Once forks feel automatic, try our other quick strategy games: build long chains in <a href="../games/2048.html">2048</a> with the <a href="2048-tips.html">2048 strategy guide</a>, or train your memory in the <a href="../games/memory.html">memory card game</a>. You can also browse more picks in <a href="best-free-online-games.html">the best free online games to play in your browser</a>.</p>
+
+  <h2>FAQ</h2>
+  <h3>Can you win tic-tac-toe every time?</h3>
+  <p>Not against a perfect opponent: perfect play from both sides always ends in a draw. You can make sure you never lose, and you will win whenever the other player misses a fork.</p>
+  <h3>Is it better to go first?</h3>
+  <p>Yes, in practice. Going first does not guarantee a win, but X gets more chances to set up forks, and O has to find precise replies to stay safe.</p>
+  <h3>What is the best first move?</h3>
+  <p>Against people, a corner gives the opponent the most ways to go wrong. Against our AI, the center is better because the AI then has to reply at random.</p>
+
+  <p><a class="btn" href="../games/tictactoe.html">Play Tic-Tac-Toe now</a></p>
+  <p style="margin-top:20px"><a href="./">← All guides</a></p>
+</article>
+<footer class="site-footer"><div class="footer-inner"><p>© 2026 FreePlay Hub</p><div class="footer-links"><a href="../privacy.html">Privacy</a><a href="../about.html">About</a></div></div></footer>
+</body></html>
