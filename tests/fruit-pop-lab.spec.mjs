@@ -1,10 +1,11 @@
-// Run from repository root with: npm exec --yes --package=playwright -- playwright test tests/fruit-pop-lab.spec.mjs
+// Run from repository root with: npm install --no-save @playwright/test && npx playwright install chromium && npx playwright test tests/fruit-pop-lab.spec.mjs
 // Requires installed Chromium browser for Playwright. Does not submit/publish anything.
 import { test, expect } from '@playwright/test';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 const url=pathToFileURL(resolve('preview/fruit-pop-lab.html')).href;
 test('60-second full game and restart',async ({page})=>{
+  test.setTimeout(90000);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url);
   await expect(page.locator('.tile')).toHaveCount(48);
