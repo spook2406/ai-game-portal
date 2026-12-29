@@ -1,8 +1,9 @@
 /// <reference path="./.dy/dy.d.ts" />
-// 水果爆爆乐：抖音小站 Canvas 2D 双场景适配版（中文界面）
+// 水果爆爆乐：抖音小站 Canvas 2D 双场景适配版（暖日光果园手工软糖风 · 中文界面）
 //   - Feed 页（scenes/feed.js）和详情页（scenes/detail.js）共用画布、云存档最高分与离线 MP3 音效
 //   - 生命周期走 dy.onLifecycleChange：切后台暂停 RAF 与 60 秒倒计时，回前台恢复不漂移
 //   - 布局统一走 dy.watchSafeArea()，所有按钮与棋盘落入安全区并避让宿主控件
+//   - 动画兼容：安全探测 prefers-reduced-motion: reduce，开启时关闭粒子飞散与缩放位移
 
 import { createBestScore } from './cloud-progress.js';
 import { createLayerCache } from './layer-cache.js';
@@ -47,6 +48,30 @@ let wanted = 'feed';
 let regions = null;
 let box = null;
 let font = 'sans-serif';
+
+// ---------------- 动画减弱偏好安全探测 ----------------
+let reducedMotion = false;
+let motionMql = null;
+function initReducedMotion() {
+  try {
+    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
+      motionMql = window.matchMedia('(prefers-reduced-motion: reduce)');
+      reducedMotion = !!(motionMql && motionMql.matches);
+      const onMotionChange = function (ev) {
+        reducedMotion = !!(ev && ev.matches);
+        invalidate();
+      };
+      if (motionMql && typeof motionMql.addEventListener === 'function') {
+        motionMql.addEventListener('change', onMotionChange);
+      } else if (motionMql && typeof motionMql.addListener === 'function') {
+        motionMql.addListener(onMotionChange);
+      }
+    }
+  } catch (_) {
+    reducedMotion = false;
+  }
+}
+initReducedMotion();
 
 function toDesign(x, y) {
   return { x: (x * view.dpr - view.ox) / view.scale, y: (y * view.dpr - view.oy) / view.scale };
@@ -117,6 +142,7 @@ const app = {
   get font() { return font; },
   get box() { return box; },
   get safe() { return (regions || computeRegions(wanted)).safe; },
+  get reducedMotion() { return reducedMotion; },
   centeredBand(yTop, yBottom) {
     return centeredBand(yTop, yBottom, regions || computeRegions(wanted));
   },
@@ -136,7 +162,9 @@ const app = {
     const now = performance.now();
     if (now - lastVibrateAt < 70) return;
     lastVibrateAt = now;
-    dy.vibrateShort({});
+    try {
+      dy.vibrateShort({});
+    } catch (_) {}
   },
 };
 
@@ -171,14 +199,14 @@ function render() {
     active.render(ctx);
   } else {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.fillStyle = '#101218';
+    ctx.fillStyle = '#FFF5E8';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
   if (wanted !== 'detail' || activeName === wanted || !box) return;
   app.applyDesignTransform(ctx);
-  ctx.fillStyle = '#101218';
+  ctx.fillStyle = '#FFF5E8';
   ctx.fillRect(box.left, box.bottom - MIN_HIT, box.right - box.left, MIN_HIT);
-  ctx.fillStyle = '#fff';
+  ctx.fillStyle = '#2D1E16';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.font = '28px ' + font;

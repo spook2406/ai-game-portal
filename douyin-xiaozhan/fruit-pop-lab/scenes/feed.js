@@ -1,8 +1,11 @@
 import {
-  GRID_W, GRID_H, FRUIT_COLORS, COMBO_WINDOW_MS,
+  GRID_W, GRID_H, FRUIT_SPARK_PALETTES, COMBO_WINDOW_MS,
   createBoard, findGroup, refill, ensureMove, calcGain,
 } from '../fruit-core.js';
-import { roundRectPath, drawTile } from '../fruit-art.js';
+import {
+  THEME, easeOutCubic, roundRectPath, drawWarmBackdrop,
+  drawBoardTray, drawTile, drawCapsuleButton,
+} from '../fruit-art.js';
 
 function hitRect(p, r) {
   return !!r && p.x >= r.left && p.x <= r.right && p.y >= r.top && p.y <= r.bottom;
@@ -15,7 +18,7 @@ export function createScene() {
   let combo = 0;
   let elapsedMs = 0;
   let lastPopMs = -99999;
-  let message = '点按2个及以上相邻同款水果试玩！';
+  let message = '点按2个及以上相邻同款水果试玩';
   let pressedTile = -1;
   let ctaPressed = false;
   let activePointerId = null;
@@ -28,8 +31,8 @@ export function createScene() {
   let hudRect = null;
   let boardRect = null;
   let cellSize = 0;
-  let cellGap = 6;
-  let boardPad = 10;
+  let cellGap = 7;
+  let boardPad = 12;
   let msgY = 0;
   let ctaRect = null;
 
@@ -39,15 +42,15 @@ export function createScene() {
     const bw = b.right - b.left;
     const bh = b.bottom - b.top;
 
-    const topPad = Math.max(8, Math.min(18, bh * 0.015));
-    const titleH = Math.max(66, Math.min(88, bh * 0.085));
-    const hudH = Math.max(68, Math.min(84, bh * 0.08));
+    const topPad = Math.max(10, Math.min(20, bh * 0.016));
+    const titleH = Math.max(70, Math.min(90, bh * 0.088));
+    const hudH = Math.max(66, Math.min(80, bh * 0.078));
     const msgH = 38;
     const ctaH = 92;
-    const gapSm = Math.max(8, Math.min(14, bh * 0.012));
+    const gapSm = Math.max(10, Math.min(16, bh * 0.014));
 
     titleBand = { left: b.left, top: b.top + topPad, right: b.right, bottom: b.top + topPad + titleH };
-    const hudTop = titleBand.bottom + gapSm;
+    const hudTop = titleBand.bottom + gapSm * 0.7;
     hudRect = { left: b.left, top: hudTop, right: b.right, bottom: hudTop + hudH };
 
     const ctaCenterY = b.bottom - ctaH / 2 - Math.max(8, gapSm);
@@ -64,8 +67,8 @@ export function createScene() {
     const availBottom = ctaRect.top - msgH - gapSm;
     const availH = Math.max(200, availBottom - availTop);
 
-    boardPad = 10;
-    cellGap = 6;
+    boardPad = 12;
+    cellGap = 7;
     const maxW = bw - boardPad * 2 - cellGap * (GRID_W - 1);
     const maxH = availH - boardPad * 2 - cellGap * (GRID_H - 1);
     cellSize = Math.max(26, Math.floor(Math.min(maxW / GRID_W, maxH / GRID_H)));
@@ -76,7 +79,9 @@ export function createScene() {
     const by = availTop + Math.max(0, (availH - actualH) / 2);
 
     boardRect = { left: bx, top: by, right: bx + actualW, bottom: by + actualH };
-    msgY = boardRect.bottom + Math.max(20, (ctaRect.top - boardRect.bottom) / 2);
+    hudRect.left = boardRect.left;
+    hudRect.right = boardRect.right;
+    msgY = boardRect.bottom + Math.max(22, (ctaRect.top - boardRect.bottom) / 2);
   }
 
   function tileRect(i) {
@@ -104,35 +109,41 @@ export function createScene() {
     const r = tileRect(i);
     const cx = r.x + r.w / 2;
     const cy = r.y + r.h / 2;
-    const baseColor = FRUIT_COLORS[fruitType] || '#ffd76d';
-    const palette = [baseColor, '#ffd76d', '#ffffff', '#95f2a4'];
-    for (let k = 0; k < 12; k++) {
-      const ang = (k * Math.PI * 2) / 12 + (Math.random() - 0.5) * 0.3;
-      const spd = 110 + Math.random() * 190;
-      sparks.push({
-        x: cx,
-        y: cy,
-        vx: Math.cos(ang) * spd,
-        vy: Math.sin(ang) * spd,
-        r: 4 + Math.random() * 4,
-        color: palette[k % palette.length],
-        life: 0,
-        maxLife: 0.45 + Math.random() * 0.2,
-      });
+    const reduced = !!(app && app.reducedMotion);
+    if (!reduced) {
+      const palette = FRUIT_SPARK_PALETTES[fruitType] || FRUIT_SPARK_PALETTES[0];
+      for (let k = 0; k < 14; k++) {
+        const ang = (k * Math.PI * 2) / 14 + (Math.random() - 0.5) * 0.28;
+        const spd = 135 + Math.random() * 195;
+        sparks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - 30,
+          r: 4 + Math.random() * 4.5,
+          color: palette[k % palette.length],
+          life: 0,
+          maxLife: 0.42 + Math.random() * 0.18,
+        });
+      }
     }
+    const mult = Math.min(comboNum, 5);
+    const prefix = comboNum >= 2 ? (mult >= 5 ? '5x满倍 ' : comboNum + '连击 ') : '';
     floaters.push({
       x: cx,
       y: cy,
-      text: (comboNum >= 2 ? '连击×' + comboNum + ' ' : '') + '+' + gained,
+      startY: cy,
+      text: prefix + '+' + gained,
+      isCombo: comboNum >= 2,
       life: 0,
-      maxLife: 0.75,
+      maxLife: 0.72,
     });
   }
 
   function popTile(i) {
     const g = findGroup(cells, i);
     if (g.length < 2) {
-      message = '请点击2个及以上相邻同款水果！';
+      message = '请点击2个及以上相邻同款水果';
       return;
     }
     const fruitType = cells[i];
@@ -149,10 +160,11 @@ export function createScene() {
     ensureMove(cells);
     spawnBurst(i, fruitType, gained, combo);
 
-    if (combo > 1) {
-      message = '连击×' + combo + '！+' + gained + ' 分';
+    const mult = Math.min(combo, 5);
+    if (combo >= 2) {
+      message = combo + '连击（' + (mult >= 5 ? '5x 满倍' : mult + '倍') + '）+' + gained + ' 分';
     } else if (g.length >= 5) {
-      message = '痛快爆破！+' + gained + ' 分';
+      message = '痛快爆汁！+' + gained + ' 分';
     } else {
       message = '消除成功 +' + gained + ' 分';
     }
@@ -164,6 +176,8 @@ export function createScene() {
       score,
       best: app ? app.store.best : 0,
       combo,
+      reducedMotion: !!(app && app.reducedMotion),
+      sparksCount: sparks.length,
       message,
       boardRect,
       ctaRect,
@@ -250,7 +264,8 @@ export function createScene() {
         }
         s.x += s.vx * dt;
         s.y += s.vy * dt;
-        s.vy += 320 * dt;
+        s.vx *= 0.94;
+        s.vy += 380 * dt;
       }
       for (let i = floaters.length - 1; i >= 0; i--) {
         const f = floaters[i];
@@ -259,39 +274,37 @@ export function createScene() {
           floaters.splice(i, 1);
           continue;
         }
-        f.y -= 68 * dt;
+        if (!(app && app.reducedMotion)) {
+          const t = easeOutCubic(f.life / f.maxLife);
+          f.y = f.startY - 62 * t;
+        }
       }
       return sparks.length > 0 || floaters.length > 0;
     },
     render(ctx) {
       if (!app) return;
-      // 全屏渐变背景
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.fillStyle = '#11192e';
-      ctx.fillRect(0, 0, app.canvas.width, app.canvas.height);
-      ctx.fillStyle = 'rgba(49, 78, 138, 0.34)';
-      ctx.beginPath();
-      ctx.arc(app.canvas.width * 0.24, app.canvas.height * 0.12, app.canvas.width * 0.72, 0, Math.PI * 2);
-      ctx.fill();
+      drawWarmBackdrop(ctx, app.canvas.width, app.canvas.height);
 
       if (!app.box || !boardRect) return;
       app.applyDesignTransform(ctx);
 
       const font = app.font;
-      // 标题
+      const reduced = !!app.reducedMotion;
       const cx = (titleBand.left + titleBand.right) / 2;
+
+      // 标题与副标题（墨褐主字 + 可可棕次级字）
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = THEME.inkPrimary;
       app.drawFittedText(ctx, '水果爆爆乐', cx, titleBand.top + (titleBand.bottom - titleBand.top) * 0.34, titleBand.right - titleBand.left - 16, 48, {
-        fontSize: 42,
-        minFontSize: 26,
+        fontSize: 44,
+        minFontSize: 28,
         maxLines: 1,
         fontWeight: '700',
         fontFamily: font,
       });
-      ctx.fillStyle = '#c8d4ee';
-      app.drawFittedText(ctx, '点按相邻同款水果，连击爆分！', cx, titleBand.top + (titleBand.bottom - titleBand.top) * 0.82, titleBand.right - titleBand.left - 16, 30, {
+      ctx.fillStyle = THEME.inkSecondary;
+      app.drawFittedText(ctx, '点按相邻同款水果，连击爆分', cx, titleBand.top + (titleBand.bottom - titleBand.top) * 0.82, titleBand.right - titleBand.left - 16, 28, {
         fontSize: 22,
         minFontSize: 15,
         maxLines: 1,
@@ -299,46 +312,51 @@ export function createScene() {
         fontFamily: font,
       });
 
-      // 试玩得分 / 历史最高
-      const cardGap = 12;
-      const cardW = (hudRect.right - hudRect.left - cardGap) / 2;
-      const cardH = hudRect.bottom - hudRect.top;
-      const stats = [
-        { label: '试玩得分', value: String(score), color: '#ffd76d' },
-        { label: '历史最高', value: String(app.store.best), color: '#9cf6b5' },
-      ];
-      for (let i = 0; i < stats.length; i++) {
-        const sx = hudRect.left + i * (cardW + cardGap);
-        roundRectPath(ctx, sx, hudRect.top, cardW, cardH, 16);
-        ctx.fillStyle = 'rgba(255,255,255,0.09)';
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-
-        ctx.fillStyle = '#b9c8e8';
-        ctx.font = '500 20px ' + font;
-        ctx.fillText(stats[i].label, sx + cardW / 2, hudRect.top + cardH * 0.3);
-        ctx.fillStyle = stats[i].color;
-        ctx.font = '700 32px ' + font;
-        ctx.fillText(stats[i].value, sx + cardW / 2, hudRect.top + cardH * 0.72);
-      }
-
-      // 棋盘底板
-      roundRectPath(ctx, boardRect.left, boardRect.top, boardRect.right - boardRect.left, boardRect.bottom - boardRect.top, 22);
-      ctx.fillStyle = '#0a1023';
+      // 轻量单条统计栏（去重卡片嵌套）
+      const hw = hudRect.right - hudRect.left;
+      const hh = hudRect.bottom - hudRect.top;
+      roundRectPath(ctx, hudRect.left, hudRect.top, hw, hh, 20);
+      ctx.fillStyle = THEME.hudBg;
       ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = THEME.hudBorder;
+      ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // 48 个水果格
-      for (let i = 0; i < cells.length; i++) {
-        const r = tileRect(i);
-        drawTile(ctx, r.x, r.y, r.w, cells[i], { pressed: pressedTile === i });
+      // 中间发丝分隔线
+      ctx.strokeStyle = THEME.hudDivider;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(hudRect.left + hw / 2, hudRect.top + 14);
+      ctx.lineTo(hudRect.left + hw / 2, hudRect.bottom - 14);
+      ctx.stroke();
+
+      const stats = [
+        { label: '试玩得分', value: String(score), color: THEME.signalPrimary },
+        { label: '历史最高', value: String(app.store.best), color: THEME.inkPrimary },
+      ];
+      for (let i = 0; i < stats.length; i++) {
+        const sx = hudRect.left + (i + 0.5) * (hw / 2);
+        ctx.fillStyle = THEME.inkSecondary;
+        ctx.font = '500 20px ' + font;
+        ctx.fillText(stats[i].label, sx, hudRect.top + hh * 0.3);
+        ctx.fillStyle = stats[i].color;
+        ctx.font = '700 32px ' + font;
+        ctx.fillText(stats[i].value, sx, hudRect.top + hh * 0.72);
       }
 
-      // 粒子与飘字
+      // 奶油瓷质棋盘托盘
+      drawBoardTray(ctx, boardRect);
+
+      // 48 个手工水果格
+      for (let i = 0; i < cells.length; i++) {
+        const r = tileRect(i);
+        drawTile(ctx, r.x, r.y, r.w, cells[i], {
+          pressed: pressedTile === i,
+          reducedMotion: reduced,
+        });
+      }
+
+      // 果汁粒子与 ease-out 飘字
       for (let i = 0; i < sparks.length; i++) {
         const s = sparks[i];
         const a = Math.max(0, 1 - s.life / s.maxLife);
@@ -346,26 +364,28 @@ export function createScene() {
         ctx.globalAlpha = a;
         ctx.fillStyle = s.color;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r * (0.4 + 0.6 * a), 0, Math.PI * 2);
+        ctx.arc(s.x, s.y, s.r * (0.45 + 0.55 * a), 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
       }
       for (let i = 0; i < floaters.length; i++) {
         const f = floaters[i];
-        const a = Math.max(0, 1 - f.life / f.maxLife);
+        const progress = f.life / f.maxLife;
+        const a = progress < 0.7 ? 1 : Math.max(0, 1 - (progress - 0.7) / 0.3);
         ctx.save();
         ctx.globalAlpha = a;
         ctx.font = '700 30px ' + font;
         ctx.lineWidth = 5;
-        ctx.strokeStyle = '#141b30';
+        ctx.strokeStyle = '#FFFDF9';
         ctx.strokeText(f.text, f.x, f.y);
-        ctx.fillStyle = '#ffe57f';
+        ctx.fillStyle = f.isCombo ? THEME.signalPrimary : THEME.inkPrimary;
         ctx.fillText(f.text, f.x, f.y);
         ctx.restore();
       }
 
-      // 提示文案
-      ctx.fillStyle = '#ffe9a4';
+      // 底部状态提示
+      const comboActive = combo >= 2 && (elapsedMs - lastPopMs < COMBO_WINDOW_MS);
+      ctx.fillStyle = comboActive ? THEME.signalPrimary : THEME.inkSecondary;
       app.drawFittedText(ctx, message, cx, msgY, app.box.right - app.box.left - 16, 34, {
         fontSize: 24,
         minFontSize: 16,
@@ -374,35 +394,14 @@ export function createScene() {
         fontFamily: font,
       });
 
-      // 自绘详情入口按钮「进入60秒挑战」
-      const cr = ctaRect;
-      const cw = cr.right - cr.left;
-      const ch = cr.bottom - cr.top;
-      ctx.save();
-      if (ctaPressed) {
-        ctx.translate(cr.left + cw / 2, cr.top + ch / 2);
-        ctx.scale(0.96, 0.96);
-        ctx.translate(-(cr.left + cw / 2), -(cr.top + ch / 2));
-      }
-      roundRectPath(ctx, cr.left, cr.top, cw, ch, ch / 2);
-      ctx.fillStyle = '#ffb838';
-      ctx.fill();
-      roundRectPath(ctx, cr.left + 8, cr.top + 4, cw - 16, ch * 0.42, ch / 3);
-      ctx.fillStyle = '#ffe066';
-      ctx.fill();
-      ctx.strokeStyle = '#fff5cc';
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-
-      ctx.fillStyle = '#1b1e2e';
-      app.drawFittedText(ctx, '进入60秒挑战', cr.left + cw / 2, cr.top + ch / 2, cw - 36, ch - 16, {
-        fontSize: 32,
+      // 主按钮：进入 60 秒挑战
+      drawCapsuleButton(ctx, app, ctaRect, '进入 60 秒挑战', {
+        primary: true,
+        pressed: ctaPressed,
+        reducedMotion: reduced,
+        fontSize: 30,
         minFontSize: 20,
-        maxLines: 1,
-        fontWeight: '700',
-        fontFamily: font,
       });
-      ctx.restore();
     },
   };
 }

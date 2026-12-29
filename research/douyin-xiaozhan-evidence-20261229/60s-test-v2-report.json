@@ -1,0 +1,263 @@
+{
+  "startedAt": "2026-12-29T09:22:21.812Z",
+  "init": {
+    "scene": "detail",
+    "score": 0,
+    "displayTime": 60,
+    "playing": false
+  },
+  "pops": [
+    {
+      "step": 1,
+      "groupLen": 3,
+      "combo": 1,
+      "maxCombo": 1,
+      "poppedCount": 3,
+      "sparksCount": 14,
+      "expectedGain": 90,
+      "actualGain": 90,
+      "ok": true,
+      "score": 90
+    },
+    {
+      "step": 2,
+      "groupLen": 3,
+      "combo": 2,
+      "maxCombo": 2,
+      "poppedCount": 6,
+      "sparksCount": 28,
+      "expectedGain": 180,
+      "actualGain": 180,
+      "ok": true,
+      "score": 270
+    },
+    {
+      "step": 3,
+      "groupLen": 3,
+      "combo": 3,
+      "maxCombo": 3,
+      "poppedCount": 9,
+      "sparksCount": 28,
+      "expectedGain": 270,
+      "actualGain": 270,
+      "ok": true,
+      "score": 540
+    },
+    {
+      "step": 4,
+      "groupLen": 4,
+      "combo": 4,
+      "maxCombo": 4,
+      "poppedCount": 13,
+      "sparksCount": 28,
+      "expectedGain": 640,
+      "actualGain": 640,
+      "ok": true,
+      "score": 1180
+    },
+    {
+      "step": 5,
+      "groupLen": 2,
+      "combo": 5,
+      "maxCombo": 5,
+      "poppedCount": 15,
+      "sparksCount": 28,
+      "expectedGain": 200,
+      "actualGain": 200,
+      "ok": true,
+      "score": 1380
+    },
+    {
+      "step": 6,
+      "groupLen": 2,
+      "combo": 6,
+      "maxCombo": 6,
+      "poppedCount": 17,
+      "sparksCount": 28,
+      "expectedGain": 200,
+      "actualGain": 200,
+      "ok": true,
+      "score": 1580
+    }
+  ],
+  "formulaAllMatched": true,
+  "vibrateCallsAfterPops": 7,
+  "shuffleCheck": {
+    "beforeScore": 1580,
+    "afterScore": 1480,
+    "delta": -100,
+    "message": "已重排棋盘（-100分）",
+    "passed": true
+  },
+  "soundToggleCheck": {
+    "offState": false,
+    "onState": true,
+    "loadErrors": 0,
+    "passed": true
+  },
+  "pauseResumeCheck": {
+    "timeBeforeHide": 56.842,
+    "timeAfter3sHide": 56.842,
+    "driftSec": 0,
+    "timeAfter1_2sResume": 55.626,
+    "pausedMsg": "已暂停，返回继续",
+    "resumedMsg": "欢迎回来，继续挑战！",
+    "passed": true
+  },
+  "fpsCheck": {
+    "measuredFps": 60.4,
+    "windowSec": 2,
+    "passed": true
+  },
+  "timelineSamples": [
+    {
+      "wallElapsedSec": 0,
+      "timeLeft": 53.609,
+      "displayTime": 54,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 5.1,
+      "timeLeft": 48.592,
+      "displayTime": 49,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 10.1,
+      "timeLeft": 43.559,
+      "displayTime": 44,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 15.1,
+      "timeLeft": 38.543,
+      "displayTime": 39,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 20.1,
+      "timeLeft": 33.527,
+      "displayTime": 34,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 25.1,
+      "timeLeft": 28.51,
+      "displayTime": 29,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 30.1,
+      "timeLeft": 23.51,
+      "displayTime": 24,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 35.1,
+      "timeLeft": 18.494,
+      "displayTime": 19,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 40.1,
+      "timeLeft": 13.477,
+      "displayTime": 14,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 45.2,
+      "timeLeft": 8.461,
+      "displayTime": 9,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 50.2,
+      "timeLeft": 3.444,
+      "displayTime": 4,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 53.8,
+      "timeLeft": 0,
+      "displayTime": 0,
+      "playing": false,
+      "ended": true
+    }
+  ],
+  "settlement": {
+    "playing": false,
+    "ended": true,
+    "timeLeft": 0,
+    "score": 1480,
+    "best": 1580,
+    "maxCombo": 6,
+    "poppedCount": 17,
+    "rankTitle": "果汁小能手",
+    "expectedRank": "果汁小能手",
+    "isNewBest": true,
+    "passed": true
+  },
+  "cleanCardCheck": {
+    "enteredCleanMode": true,
+    "exitedCleanMode": true,
+    "passed": true
+  },
+  "restartCheck": {
+    "playing": true,
+    "ended": false,
+    "score": 0,
+    "maxCombo": 0,
+    "poppedCount": 0,
+    "displayTime": 60,
+    "best": 1580,
+    "passed": true
+  },
+  "reducedMotionCheck": {
+    "detected": true,
+    "scoreIncreased": true,
+    "sparksCount": 0,
+    "passed": true
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "assetSummary": {
+    "totalRequests": 26,
+    "okCount": 24,
+    "failedCount": 2,
+    "mp3Loaded": 10,
+    "ttfLoaded": true,
+    "configJsonLoaded": true,
+    "failedAssets": [
+      {
+        "path": "favicon.ico",
+        "status": 404
+      },
+      {
+        "path": "favicon.ico",
+        "status": 404
+      }
+    ]
+  },
+  "screenshots": {
+    "start": "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\test-60s-v2\\60s-v2-01-start.png",
+    "midCombo": "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\test-60s-v2\\60s-v2-02-mid-combo.png",
+    "challengeCard": "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\test-60s-v2\\60s-v2-03-challenge-card.png",
+    "cleanCard": "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\test-60s-v2\\60s-v2-04-clean-card.png",
+    "restarted": "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\test-60s-v2\\60s-v2-05-restarted.png"
+  },
+  "sawSparksInNormalMotion": true,
+  "finishedAt": "2026-12-29T09:23:27.245Z",
+  "overallPassed": false
+}

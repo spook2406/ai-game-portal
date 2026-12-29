@@ -84,3 +84,35 @@
 - `research/douyin-xiaozhan-evidence-20261229/cli-preview-roundtrip.json`：Feed↔Detail 双 DPR 触摸往返自检日志
 - `research/douyin-xiaozhan-evidence-20261229/60s-countdown-report.json`：完整 60 秒真实倒计时、公式、暂停、音效、FPS 与重开实测报告
 - `research/douyin-xiaozhan-evidence-20261229/shots/`：Feed/Detail DPR 2 预览截图及 60 秒测试 4 张关键节点截图（开局 / 连击 / 结算 / 重开）
+
+
+---
+
+## v2 视觉审美升级、60秒挑战战绩卡与动效兼容验收（2026-12-29 17:24 UTC+8）
+
+依据 `frontend-visual-aesthetics` 规范完成全面视觉与交互精修（独立开发分支 `prototype/fruit-merge-20261229`，未改动 `main`、`preview/fruit-pop-lab.html` 与 `games/fruit-pop-lab.html`；**打包与草稿上传均不等同于发布成功**）：
+
+### 变更亮点
+1. **暖日光果园手工软糖 / 奶油果茶铺视觉体系**：告别深蓝模板感，采用 `#FFF5E8` 暖日光奶油底色 + `#FDE6CC`/`#FCEAD5` 实色暖杏装饰块（零每帧渐变）+ `#FFFDF9` 焦糖细边瓷质棋盘托盘与下方物理偏移投影 + 墨褐 `#2D1E16` / 可可棕 `#7A6050` 高对比排版 + 单一鲜橙红 `#FF5A36` 主信号色。
+2. **5 种矢量水果与瓷块精修（`fruit-art.js`）**：升级草莓、柠檬、葡萄、橙子、猕猴桃双层明暗果肉、细孔/果脉/籽点与双层绿叶；每格为带底部立体厚边与内高光的奶油瓷块；底部 3 按钮与棋盘左右对齐，避开宿主浮标。
+3. **60 秒结算「挑战战绩卡」与纯享战绩图（`scenes/detail.js` + `fruit-core.js`）**：新增真实统计 `maxCombo`（最高连击）与 `poppedCount`（消除水果颗数）及基于本局真实得分的 5 档称号（`果园新手` / `果汁小能手` / `爆汁连击手` / `果茶铺主理人` / `满级果王`，不编造全站百分位）；合规引导走抖音原生右上角「…」转发好友 PK；内置「纯享战绩图」一键隐藏 HUD 与按钮便于截屏，轻点任意处返回。
+4. **5 项动效/交互细节全到位**：
+   - 水果果肉配色果汁粒子 + ease-out 浮动得分弹出；
+   - 2.2 秒连击窗、最高 5 倍倍率与标题栏右侧连击胶囊（如 `6连击 · 5x 满倍`）；
+   - 继续使用 10 个离线 44.1 kHz MP3 音效（零运行时音频合成），保留音效开关；
+   - `dy.vibrateShort({})` 能力探测 + 70ms 节流 + `try/catch` 安全降级；
+   - 新增 `prefers-reduced-motion: reduce` 安全探测与动态监听，开启减少动态效果时关闭飞散粒子与按钮/格块缩放位移，仅保留清晰透明度与颜色反馈。
+
+### v2 产物与哈希
+- **CLI 版本**：`douyin-interact-bridge-cli 1.3.1`（SDK `3.0.0`）
+- **静态中文字体子集**：`fonts/NotoSansSC-Subset.ttf`（212 字符、`96,760 bytes`、0 缺字、无 `.woff2`）
+- **合规 ZIP 包**：`181,387 bytes`（约 177.1 KB），SHA-256：`519ff77734bc6a4732b0bf089367d0450c808af8528233292f0fc286660194d0`
+
+### v2 验收结论（通过 / 失败 / 未验证）
+- **通过**：
+  - `check --platform mobile --json`：退出码 `0`，`ok: true`，`errors: 0`，自研代码 `0 warning`，`canvas2d` 扫描 6 文件 `0 error / 0 warning`（仅余 4 条官方模板 `dy-web-chunks/index.js` 常规提示）。
+  - `preview --dpr both`：Feed、Detail 冷启动及 Feed↔Detail 往返自检在 DPR 1 / DPR 2 全部通过，目视核查无模板感、无缺字、安全区与避让区合规。
+  - **完整 60 秒真实触摸回归（390×844 DPR 2）**：6 连击计分公式 100% 匹配（`maxCombo: 6`、`poppedCount: 17`、`score: 1480`、`best: 1580`、称号 `果汁小能手`）、果汁粒子与震动调用（7 次）验证通过、`洗牌 -100` 准确、音效开关与 10 个 MP3 零报错、`onHide` 3 秒切后台 `0.000s` 漂移、实测 `60.4 FPS`、60 秒归零弹出挑战战绩卡、「纯享战绩图」进入/返回正常、「再来一局」干净重置、`prefers-reduced-motion: reduce` 模式下 `sparksCount === 0` 且正常消除得分，控制台 `0 error / 0 pageerror / 0 requestFailure`。
+  - `pack --platform mobile --json`：退出码 `0`，iOS 高性能模式与 Plus 模式均为 `true`，`canvas_churn.created = 0`。
+- **失败**：无新增阻断项（此前原版纯 DOM `preview/fruit-pop-lab.html` 直接转换失败问题维持通过独立 Canvas 2D 目录解决，原文件未改）。
+- **未验证**：iOS / Android 抖音真机宿主内的画面、物理音频与静音键、真机 `dy.vibrateShort` 体感、多机型安全区、真机 `enterDetail`、真机云存档读写及真机前后台帧率与发热；线上投稿、审核与正式发布（严禁自动投稿）。
