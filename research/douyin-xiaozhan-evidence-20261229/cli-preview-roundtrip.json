@@ -1,0 +1,998 @@
+﻿{
+ "ok": true,
+ "report": {
+  "acceptance": {
+   "animation_frame_observed": true,
+   "detail_delivered": true,
+   "detail_requested": true,
+   "entry_started": true,
+   "gameplay": "requires-playtest",
+   "iframe_loaded": true,
+   "screen_painted": true
+  },
+  "build": {
+   "adapter": "javascript-modules-v1",
+   "container_events": [
+    {
+     "event": "sceneChange",
+     "path": "game.js"
+    }
+   ],
+   "engine": "JavaScript / Canvas",
+   "entry": "game.js",
+   "language_compatibility": {
+    "code_sha256": "099d138c738a167ac8f18c7594ec3c2553f5e4177233afbe94eca060e0ddffe1",
+    "device_validation": "not_verified",
+    "findings": [],
+    "limitations": [
+     "动态参数及间接调用不能由静态检查完全确定",
+     "带 catch 的构造器调用仅标记待验证，不证明降级有效",
+     "仅检查已登记的语言差异，不替代真机验收"
+    ],
+    "policy_version": 1,
+    "profile": "douyin-portable-js-v1",
+    "status": "passed"
+   },
+   "mode": "adapted-package",
+   "module_count": 7,
+   "patches": [
+    {
+     "path": "dy-web-chunks/index.js",
+     "rule": "route-sdk-and-global-calls"
+    }
+   ],
+   "sdk_references": [],
+   "source_hash": "dc43c5e9c2d3ed4ff2c63687d07c337c89c366f0d8ab79eae7587bbdacb97530",
+   "warnings": [
+    "未声明 webPreview.assetRoots；保留包内全部资源和相对路径，不假设资源目录名为 assets。",
+    "Web 预览禁止互动内容发起网络请求，请使用包内资源。"
+   ],
+   "web_overrides": null
+  },
+  "calls": [
+   "[Web 适配] bootstrap → 浏览器平台适配已加载；操作日志见控制台，最近记录见 window.webPlatform.logs {}",
+   "[Web 适配] configuration → 按标准配置初始化浏览器平台 {\"entry\":\"game.js\",\"orientation\":\"portrait\",\"assetRoots\":[]}",
+   "[Web 适配] getSystemInfoSync → 读取画布容器尺寸与 window.devicePixelRatio {\"windowWidth\":390,\"windowHeight\":761,\"screenWidth\":390,\"screenHeight\":761,\"pixelRatio\":1,\"platform\":\"web\",\"system\":\"Win32\",\"language\":\"zh-CN\",\"SDKVersion\":\"web\",\"safeArea\":{\"left\":12,\"top\":116,\"right\":378,\"bottom\":668,\"width\":366,\"height\":552},\"avoidAreas\":[{\"left\":329,\"top\":356,\"right\":390,\"bottom\":658,\"width\":61,\"height\":302}]}",
+   "[Web 适配] onShow → 注册浏览器事件监听 {}",
+   "[Web 适配] onHide → 注册浏览器事件监听 {}",
+   "[Web 适配] reportScene → 记录启动通知（仅本地） {\"costTime\":0,\"iframeElapsedMs\":37}",
+   "[Web 适配] createCanvas → document.createElement(\"canvas\") {\"main\":true}",
+   "[Web 适配] createImage → new window.Image {}",
+   "[Web 适配] getLaunchOptionsSync → new URL(window.location.href).searchParams {\"query\":{\"safeArea\":\"{\\\"safeArea\\\":{\\\"left\\\":12,\\\"top\\\":116,\\\"right\\\":378,\\\"bottom\\\":668,\\\"width\\\":366,\\\"height\\\":552},\\\"avoidAreas\\\":[{\\\"left\\\":329,\\\"top\\\":356,\\\"right\\\":390,\\\"bottom\\\":658,\\\"width\\\":61,\\\"height\\\":302}]}\"}}",
+   "[Web 适配] onTouchStart → canvas.addEventListener {\"eventName\":\"pointerdown\"}",
+   "[Web 适配] onTouchMove → canvas.addEventListener {\"eventName\":\"pointermove\"}",
+   "[Web 适配] onTouchEnd → canvas.addEventListener {\"eventName\":\"pointerup\"}",
+   "[Web 适配] onTouchCancel → canvas.addEventListener {\"eventName\":\"pointercancel\"}",
+   "[Web 适配] onWindowResize → 注册浏览器事件监听 {}",
+   "[Web 适配] setPreferredFramesPerSecond → 浏览器按显示器刷新率调度，指定帧率不生效 {\"requestedFps\":60}",
+   "[Web 适配] ready → JS 入口执行完成",
+   "[Web 适配] archive.get → 本地模拟云档为空 {\"itemId\":\"web-preview:testappId\"}",
+   "[Web 适配] loadSubpackage → 使用已发布的本地分包资源 {\"name\":\"detail\"}",
+   "[Web 适配] loadFont → 同步返回已加载的包内字体名 {\"path\":\"fonts/NotoSansSC-Subset.ttf\",\"loaded\":false}",
+   "[Web 适配] getSystemInfoSync → 读取画布容器尺寸与 window.devicePixelRatio {\"windowWidth\":390,\"windowHeight\":844,\"screenWidth\":390,\"screenHeight\":844,\"pixelRatio\":1,\"platform\":\"web\",\"system\":\"Win32\",\"language\":\"zh-CN\",\"SDKVersion\":\"web\",\"safeArea\":{\"left\":12,\"top\":116,\"right\":378,\"bottom\":668,\"width\":366,\"height\":552},\"avoidAreas\":[{\"left\":329,\"top\":356,\"right\":390,\"bottom\":658,\"width\":61,\"height\":302}]}",
+   "[Web 适配] fs.readFile → 异步读取包内静态资源 {\"path\":\"detail/assets/config.json\"}",
+   "[Web 适配] getSystemInfoSync → 读取画布容器尺寸与 window.devicePixelRatio {\"windowWidth\":390,\"windowHeight\":844,\"screenWidth\":390,\"screenHeight\":844,\"pixelRatio\":1,\"platform\":\"web\",\"system\":\"Win32\",\"language\":\"zh-CN\",\"SDKVersion\":\"web\",\"safeArea\":{\"left\":20,\"top\":108,\"right\":370,\"bottom\":814,\"width\":350,\"height\":706},\"avoidAreas\":[]}",
+   "[Web 适配] getSystemInfoSync → 读取画布容器尺寸与 window.devicePixelRatio {\"windowWidth\":390,\"windowHeight\":761,\"screenWidth\":390,\"screenHeight\":761,\"pixelRatio\":1,\"platform\":\"web\",\"system\":\"Win32\",\"language\":\"zh-CN\",\"SDKVersion\":\"web\",\"safeArea\":{\"left\":20,\"top\":108,\"right\":370,\"bottom\":814,\"width\":350,\"height\":706},\"avoidAreas\":[]}"
+  ],
+  "compatibility": [
+   {
+    "api": "reportScene",
+    "reason": "记录启动通知（仅本地）",
+    "status": "limited"
+   },
+   {
+    "api": "setPreferredFramesPerSecond",
+    "reason": "浏览器按显示器刷新率调度，指定帧率不生效",
+    "status": "limited"
+   },
+   {
+    "api": "archive.get",
+    "reason": "本地模拟云档为空",
+    "status": "limited"
+   },
+   {
+    "api": "feed.input",
+    "reason": "Feed 短点击确认后补发配对的按下与结束事件，补发事件的 isTrusted 为 false。",
+    "status": "limited"
+   },
+   {
+    "api": "dy.vibrateShort",
+    "reason": "设备振动在 Web 预览环境中忽略",
+    "status": "ignored"
+   }
+  ],
+  "environment": {
+   "api_policy_version": 4,
+   "device_validation": "not_verified",
+   "kind": "browser-simulator",
+   "language_policy_version": 1,
+   "language_profile": "douyin-portable-js-v1",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "errors": [],
+  "first_frame_ms": 70,
+  "first_playable_frame_ms": 68,
+  "omitted_steps": 0,
+  "playable_to_7001_ms": -31,
+  "preview_feed_card_presented_ms": 176,
+  "runtime_performance": {
+   "schema_version": 1,
+   "source": "simulator_runtime_log",
+   "identity": "unverified",
+   "events": [
+    {
+     "schema_version": 1,
+     "event": "runtime_boot",
+     "start": "runtime_boot",
+     "clock": "wall",
+     "elapsed_ms": 0,
+     "at_unix_ms": 1798533298933
+    },
+    {
+     "schema_version": 1,
+     "event": "runtime_start_returned",
+     "start": "runtime_boot",
+     "clock": "wall",
+     "elapsed_ms": 2,
+     "at_unix_ms": 1798533298935
+    },
+    {
+     "schema_version": 1,
+     "event": "runtime_boot",
+     "start": "runtime_boot",
+     "clock": "wall",
+     "elapsed_ms": 0,
+     "at_unix_ms": 1798533298939
+    },
+    {
+     "schema_version": 1,
+     "event": "first_draw_call",
+     "start": "runtime_boot",
+     "clock": "wall",
+     "elapsed_ms": 13,
+     "at_unix_ms": 1798533298952
+    },
+    {
+     "schema_version": 1,
+     "event": "ready_callback",
+     "start": "runtime_boot",
+     "clock": "wall",
+     "elapsed_ms": 30,
+     "at_unix_ms": 1798533298969
+    },
+    {
+     "schema_version": 1,
+     "event": "runtime_start_returned",
+     "start": "runtime_boot",
+     "clock": "wall",
+     "elapsed_ms": 31,
+     "at_unix_ms": 1798533298970
+    }
+   ],
+   "incidents": [],
+   "omitted_incidents": 0,
+   "omitted_events": 0,
+   "unavailable": {
+    "anr": "目标进程日志不能覆盖系统 ANR 记录",
+    "battery_current": "未请求或未提供设备电池电流",
+    "battery_state": "未请求或未提供设备电池状态",
+    "battery_voltage": "未请求或未提供设备电池电压",
+    "cpu_series": "未请求或未提供 Android 进程 CPU 时序",
+    "cpu_usage": "未提供 Android 进程和系统 CPU 快照",
+    "devfreq": "未请求或未提供设备频率采样",
+    "frame_rate": "整屏呈现帧率未接入；选定 Surface 数据见 surface",
+    "gpu_usage": "未请求或未提供 Android KGSL GPU 采样",
+    "host_feed_presented": "宿主出卡事件未接入",
+    "input_dispatch": "未采集到 H5 输入派发事件",
+    "input_to_visual_feedback": "触摸和呈现事件未接入",
+    "java_fatal_log": "未完整采集 Android 目标进程 Java 致命异常日志",
+    "memory": "未请求或未提供 Android 进程内存",
+    "memory_breakdown": "未请求或未提供 Android 进程内存分类",
+    "native_crash": "目标进程日志不能覆盖系统原生崩溃记录",
+    "raf_callback_interval": "未采集到 H5 动画帧回调间隔",
+    "screen_presented": "首次屏幕实际出画事件未接入",
+    "surface_present_rate": "未请求或未提供 Android Surface 呈现采样",
+    "thermal_state": "未请求或未提供设备热状态"
+   }
+  },
+  "scene_7001_count": 1,
+  "scene_7001_mode": "explicit",
+  "scene_7001_ms": 37,
+  "scene_7001_to_preview_feed_card_ms": 139,
+  "screen_painted": true,
+  "started": true,
+  "steps": [
+   {
+    "at": "2026-12-29T08:34:58.091Z",
+    "label": "下载互动内容包",
+    "phase": "input"
+   },
+   {
+    "at": "2026-12-29T08:34:58.161Z",
+    "label": "下载完成，耗时 69 ms",
+    "phase": "timing"
+   },
+   {
+    "at": "2026-12-29T08:34:58.162Z",
+    "label": "正在解析互动内容包",
+    "phase": "compiling"
+   },
+   {
+    "at": "2026-12-29T08:34:58.190Z",
+    "label": "校验 ZIP 与输入指纹",
+    "phase": "compiling"
+   },
+   {
+    "at": "2026-12-29T08:34:58.191Z",
+    "label": "解压 ZIP",
+    "phase": "compiling"
+   },
+   {
+    "at": "2026-12-29T08:34:58.201Z",
+    "label": "解压完成，耗时 11 ms",
+    "phase": "timing"
+   },
+   {
+    "at": "2026-12-29T08:34:58.201Z",
+    "label": "识别引擎与项目配置",
+    "phase": "compiling"
+   },
+   {
+    "at": "2026-12-29T08:34:58.646Z",
+    "label": "解析本地模块、资源和平台调用",
+    "phase": "compiling"
+   },
+   {
+    "at": "2026-12-29T08:34:58.678Z",
+    "label": "编译模块 1/7",
+    "phase": "compiling"
+   },
+   {
+    "at": "2026-12-29T08:34:58.686Z",
+    "label": "编译模块 2/7",
+    "phase": "compiling"
+   },
+   {
+    "at": "2026-12-29T08:34:58.697Z",
+    "label": "编译模块 3/7",
+    "phase": "compiling"
+   },
+   {
+    "at": "2026-12-29T08:34:58.723Z",
+    "label": "编译模块 4/7",
+    "phase": "compiling"
+   },
+   {
+    "at": "2026-12-29T08:34:58.733Z",
+    "label": "编译模块 5/7",
+    "phase": "compiling"
+   },
+   {
+    "at": "2026-12-29T08:34:58.745Z",
+    "label": "编译模块 6/7",
+    "phase": "compiling"
+   },
+   {
+    "at": "2026-12-29T08:34:58.830Z",
+    "label": "编译模块 7/7",
+    "phase": "compiling"
+   },
+   {
+    "at": "2026-12-29T08:34:58.830Z",
+    "label": "生成 Web 入口",
+    "phase": "compiling"
+   },
+   {
+    "at": "2026-12-29T08:34:58.837Z",
+    "label": "编译完成，耗时 636 ms",
+    "phase": "timing"
+   },
+   {
+    "at": "2026-12-29T08:34:58.837Z",
+    "label": "生成文件已就绪",
+    "phase": "compiling"
+   },
+   {
+    "at": "2026-12-29T08:34:58.838Z",
+    "label": "正在发布预览资源",
+    "phase": "publishing"
+   },
+   {
+    "at": "2026-12-29T08:34:58.900Z",
+    "label": "正在打开互动",
+    "phase": "loading"
+   },
+   {
+    "at": "2026-12-29T08:34:58.901Z",
+    "label": "iframe 开始加载",
+    "phase": "runtime"
+   },
+   {
+    "at": "2026-12-29T08:34:58.985Z",
+    "label": "收到互动内容入口就绪信号",
+    "phase": "runtime"
+   },
+   {
+    "at": "2026-12-29T08:34:58.985Z",
+    "label": "iframe 文档已加载",
+    "phase": "runtime"
+   },
+   {
+    "at": "2026-12-29T08:34:58.989Z",
+    "label": "观察到首个动画帧回调",
+    "phase": "runtime"
+   },
+   {
+    "at": "2026-12-29T08:34:59.091Z",
+    "label": "屏幕画布画出了内容",
+    "phase": "runtime"
+   },
+   {
+    "at": "2026-12-29T08:35:04.025Z",
+    "label": "请求进入详情",
+    "phase": "runtime"
+   },
+   {
+    "at": "2026-12-29T08:35:04.056Z",
+    "label": "详情事件已调用互动内容监听器",
+    "phase": "runtime"
+   },
+   {
+    "at": "2026-12-29T08:35:04.057Z",
+    "label": "Web 容器尺寸变为 390×844",
+    "phase": "runtime"
+   },
+   {
+    "at": "2026-12-29T08:35:04.553Z",
+    "label": "Web 容器尺寸变为 390×761",
+    "phase": "runtime"
+   },
+   {
+    "at": "2026-12-29T08:35:04.964Z",
+    "label": "请求进入详情",
+    "phase": "runtime"
+   },
+   {
+    "at": "2026-12-29T08:35:04.990Z",
+    "label": "Web 容器尺寸变为 390×844",
+    "phase": "runtime"
+   }
+  ],
+  "unsupported_api": [],
+  "viewport_resizes": [
+   {
+    "adapter": "browser",
+    "adapter_applied": false,
+    "canvas": {
+     "height": 844,
+     "width": 390
+    },
+    "canvas_size_changed": true,
+    "frame": "unconfirmed",
+    "from": {
+     "dpr": 1,
+     "height": 761,
+     "width": 390
+    },
+    "scene": "landing",
+    "sequence": 1,
+    "to": {
+     "dpr": 1,
+     "height": 844,
+     "width": 390
+    }
+   },
+   {
+    "adapter": "browser",
+    "adapter_applied": false,
+    "canvas": {
+     "height": 761,
+     "width": 390
+    },
+    "canvas_size_changed": true,
+    "frame": "unconfirmed",
+    "from": {
+     "dpr": 1,
+     "height": 844,
+     "width": 390
+    },
+    "scene": "feed",
+    "sequence": 2,
+    "to": {
+     "dpr": 1,
+     "height": 761,
+     "width": 390
+    }
+   },
+   {
+    "adapter": "browser",
+    "adapter_applied": false,
+    "canvas": {
+     "height": 844,
+     "width": 390
+    },
+    "canvas_size_changed": true,
+    "frame": "unconfirmed",
+    "from": {
+     "dpr": 1,
+     "height": 761,
+     "width": 390
+    },
+    "scene": "landing",
+    "sequence": 3,
+    "to": {
+     "dpr": 1,
+     "height": 844,
+     "width": 390
+    }
+   }
+  ],
+  "warnings": []
+ },
+ "warnings": null,
+ "selftest": {
+  "environment": {
+   "api_policy_version": 4,
+   "browser": "Chrome/159.0.8154.113",
+   "device_validation": "not_verified",
+   "js_version": "15.9.128.73",
+   "kind": "headless-browser-simulator",
+   "language_policy_version": 1,
+   "language_profile": "douyin-portable-js-v1",
+   "policy_sha256": "671cd6fa09b4c7151dcf8a7edfdc9faf4cdfb3a36d246c8ba4badae5eac968d1",
+   "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+  },
+  "stability": "passed",
+  "observation_ms": 1500,
+  "cli_version": "1.3.1",
+  "cli_commit": "bda22a8",
+  "finished_at": "2026-12-29T08:35:06Z",
+  "startup": "passed",
+  "round_trip": "passed",
+  "actions": "passed",
+  "scenes": [
+   {
+    "scene": "detail",
+    "before": {
+     "width": 390,
+     "height": 761
+    },
+    "viewport": {
+     "width": 390,
+     "height": 844
+    },
+    "canvas": {
+     "width": 390,
+     "height": 844
+    },
+    "listener_called": true,
+    "frame": "observed",
+    "visual": {
+     "scene": "detail",
+     "non_black_ratio": 1,
+     "center_non_black_ratio": 1,
+     "luma_mean": 65,
+     "luma_std": 48.4,
+     "effective_pixel_ratio": 1
+    }
+   },
+   {
+    "scene": "feed",
+    "before": {
+     "width": 390,
+     "height": 844
+    },
+    "viewport": {
+     "width": 390,
+     "height": 761
+    },
+    "canvas": {
+     "width": 390,
+     "height": 761
+    },
+    "listener_called": true,
+    "frame": "observed",
+    "visual": {
+     "scene": "feed-return",
+     "non_black_ratio": 1,
+     "center_non_black_ratio": 1,
+     "luma_mean": 59.6,
+     "luma_std": 53,
+     "effective_pixel_ratio": 1
+    }
+   },
+   {
+    "scene": "detail",
+    "before": {
+     "width": 390,
+     "height": 761
+    },
+    "viewport": {
+     "width": 390,
+     "height": 844
+    },
+    "canvas": {
+     "width": 390,
+     "height": 844
+    },
+    "listener_called": true,
+    "frame": "observed",
+    "visual": {
+     "scene": "reenter-detail",
+     "non_black_ratio": 1,
+     "center_non_black_ratio": 1,
+     "luma_mean": 65.2,
+     "luma_std": 49,
+     "effective_pixel_ratio": 1
+    }
+   }
+  ],
+  "steps": [
+   {
+    "id": "feed-enter-detail",
+    "name": "点击自绘入口进入60秒挑战详情页",
+    "scene": "feed",
+    "status": "passed",
+    "stage": "complete",
+    "locator": "canvas_point",
+    "dispatch": "sent",
+    "sent_events": 2,
+    "point": {
+     "x": 592,
+     "y": 624.1300701904296
+    },
+    "observed": {
+     "scene_after": "detail"
+    }
+   },
+   {
+    "id": "feed-return-reenter",
+    "name": "返回 Feed 后再次点击自绘入口",
+    "scene": "feed-return",
+    "status": "passed",
+    "stage": "complete",
+    "locator": "canvas_point",
+    "dispatch": "sent",
+    "sent_events": 2,
+    "point": {
+     "x": 592,
+     "y": 624.1300701904296
+    },
+    "observed": {
+     "scene_after": "detail"
+    }
+   }
+  ],
+  "visuals": [
+   {
+    "scene": "feed",
+    "non_black_ratio": 1,
+    "center_non_black_ratio": 1,
+    "luma_mean": 59.1,
+    "luma_std": 52.1,
+    "effective_pixel_ratio": 1
+   },
+   {
+    "scene": "detail",
+    "non_black_ratio": 1,
+    "center_non_black_ratio": 1,
+    "luma_mean": 65,
+    "luma_std": 48.4,
+    "effective_pixel_ratio": 1
+   },
+   {
+    "scene": "feed-return",
+    "non_black_ratio": 1,
+    "center_non_black_ratio": 1,
+    "luma_mean": 59.6,
+    "luma_std": 53,
+    "effective_pixel_ratio": 1
+   },
+   {
+    "scene": "reenter-detail",
+    "non_black_ratio": 1,
+    "center_non_black_ratio": 1,
+    "luma_mean": 65.2,
+    "luma_std": 49,
+    "effective_pixel_ratio": 1
+   }
+  ],
+  "dpr_visual_checks": [
+   {
+    "stage": "feed-init",
+    "dpr1_image": "dpr-1-feed-init-157274414.png",
+    "dpr2_image": "dpr-2-feed-init-2644507135.png",
+    "mean_diff": 0.0037,
+    "dpr_layout_mismatch": false
+   },
+   {
+    "stage": "detail",
+    "dpr1_image": "dpr-1-detail-2910911113.png",
+    "dpr2_image": "dpr-2-detail-174803930.png",
+    "mean_diff": 0.0061,
+    "dpr_layout_mismatch": false
+   },
+   {
+    "stage": "feed-return",
+    "dpr1_image": "dpr-1-feed-return-1600212433.png",
+    "dpr2_image": "dpr-2-feed-return-4247255756.png",
+    "mean_diff": 0.0041,
+    "dpr_layout_mismatch": false
+   },
+   {
+    "stage": "reenter-detail",
+    "dpr1_image": "dpr-1-reenter-detail-769601468.png",
+    "dpr2_image": "dpr-2-reenter-detail-2819899861.png",
+    "mean_diff": 0.0065,
+    "dpr_layout_mismatch": false
+   }
+  ],
+  "evidence": [
+   "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-1-feed-init-157274414.png",
+   "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-1-feed-first-screen.png",
+   "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-1-action-01-2212484945.png",
+   "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-1-detail-2910911113.png",
+   "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-1-feed-return-1600212433.png",
+   "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-1-action-02-2697265514.png",
+   "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-1-reenter-detail-769601468.png"
+  ],
+  "pixel_ratio_runs": [
+   {
+    "environment": {
+     "api_policy_version": 4,
+     "browser": "Chrome/159.0.8154.113",
+     "device_validation": "not_verified",
+     "js_version": "15.9.128.73",
+     "kind": "headless-browser-simulator",
+     "language_policy_version": 1,
+     "language_profile": "douyin-portable-js-v1",
+     "policy_sha256": "671cd6fa09b4c7151dcf8a7edfdc9faf4cdfb3a36d246c8ba4badae5eac968d1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+    },
+    "stability": "passed",
+    "observation_ms": 1500,
+    "cli_version": "1.3.1",
+    "cli_commit": "bda22a8",
+    "finished_at": "2026-12-29T08:35:06Z",
+    "device_pixel_ratio": 1,
+    "startup": "passed",
+    "round_trip": "passed",
+    "actions": "passed",
+    "scenes": [
+     {
+      "scene": "detail",
+      "before": {
+       "width": 390,
+       "height": 761
+      },
+      "viewport": {
+       "width": 390,
+       "height": 844
+      },
+      "canvas": {
+       "width": 390,
+       "height": 844
+      },
+      "listener_called": true,
+      "frame": "observed",
+      "visual": {
+       "scene": "detail",
+       "non_black_ratio": 1,
+       "center_non_black_ratio": 1,
+       "luma_mean": 65,
+       "luma_std": 48.4,
+       "effective_pixel_ratio": 1
+      }
+     },
+     {
+      "scene": "feed",
+      "before": {
+       "width": 390,
+       "height": 844
+      },
+      "viewport": {
+       "width": 390,
+       "height": 761
+      },
+      "canvas": {
+       "width": 390,
+       "height": 761
+      },
+      "listener_called": true,
+      "frame": "observed",
+      "visual": {
+       "scene": "feed-return",
+       "non_black_ratio": 1,
+       "center_non_black_ratio": 1,
+       "luma_mean": 59.6,
+       "luma_std": 53,
+       "effective_pixel_ratio": 1
+      }
+     },
+     {
+      "scene": "detail",
+      "before": {
+       "width": 390,
+       "height": 761
+      },
+      "viewport": {
+       "width": 390,
+       "height": 844
+      },
+      "canvas": {
+       "width": 390,
+       "height": 844
+      },
+      "listener_called": true,
+      "frame": "observed",
+      "visual": {
+       "scene": "reenter-detail",
+       "non_black_ratio": 1,
+       "center_non_black_ratio": 1,
+       "luma_mean": 65.2,
+       "luma_std": 49,
+       "effective_pixel_ratio": 1
+      }
+     }
+    ],
+    "steps": [
+     {
+      "id": "feed-enter-detail",
+      "name": "点击自绘入口进入60秒挑战详情页",
+      "scene": "feed",
+      "status": "passed",
+      "stage": "complete",
+      "locator": "canvas_point",
+      "dispatch": "sent",
+      "sent_events": 2,
+      "point": {
+       "x": 592,
+       "y": 624.1300701904296
+      },
+      "observed": {
+       "scene_after": "detail"
+      }
+     },
+     {
+      "id": "feed-return-reenter",
+      "name": "返回 Feed 后再次点击自绘入口",
+      "scene": "feed-return",
+      "status": "passed",
+      "stage": "complete",
+      "locator": "canvas_point",
+      "dispatch": "sent",
+      "sent_events": 2,
+      "point": {
+       "x": 592,
+       "y": 624.1300701904296
+      },
+      "observed": {
+       "scene_after": "detail"
+      }
+     }
+    ],
+    "visuals": [
+     {
+      "scene": "feed",
+      "non_black_ratio": 1,
+      "center_non_black_ratio": 1,
+      "luma_mean": 59.1,
+      "luma_std": 52.1,
+      "effective_pixel_ratio": 1
+     },
+     {
+      "scene": "detail",
+      "non_black_ratio": 1,
+      "center_non_black_ratio": 1,
+      "luma_mean": 65,
+      "luma_std": 48.4,
+      "effective_pixel_ratio": 1
+     },
+     {
+      "scene": "feed-return",
+      "non_black_ratio": 1,
+      "center_non_black_ratio": 1,
+      "luma_mean": 59.6,
+      "luma_std": 53,
+      "effective_pixel_ratio": 1
+     },
+     {
+      "scene": "reenter-detail",
+      "non_black_ratio": 1,
+      "center_non_black_ratio": 1,
+      "luma_mean": 65.2,
+      "luma_std": 49,
+      "effective_pixel_ratio": 1
+     }
+    ],
+    "evidence": [
+     "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-1-feed-init-157274414.png",
+     "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-1-feed-first-screen.png",
+     "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-1-action-01-2212484945.png",
+     "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-1-detail-2910911113.png",
+     "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-1-feed-return-1600212433.png",
+     "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-1-action-02-2697265514.png",
+     "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-1-reenter-detail-769601468.png"
+    ]
+   },
+   {
+    "environment": {
+     "api_policy_version": 4,
+     "browser": "Chrome/159.0.8154.113",
+     "device_validation": "not_verified",
+     "js_version": "15.9.128.73",
+     "kind": "headless-browser-simulator",
+     "language_policy_version": 1,
+     "language_profile": "douyin-portable-js-v1",
+     "policy_sha256": "671cd6fa09b4c7151dcf8a7edfdc9faf4cdfb3a36d246c8ba4badae5eac968d1",
+     "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+    },
+    "stability": "passed",
+    "observation_ms": 1500,
+    "cli_version": "1.3.1",
+    "cli_commit": "bda22a8",
+    "finished_at": "2026-12-29T08:35:17Z",
+    "device_pixel_ratio": 2,
+    "startup": "passed",
+    "round_trip": "passed",
+    "actions": "passed",
+    "scenes": [
+     {
+      "scene": "detail",
+      "before": {
+       "width": 390,
+       "height": 761
+      },
+      "viewport": {
+       "width": 390,
+       "height": 844
+      },
+      "canvas": {
+       "width": 780,
+       "height": 1688
+      },
+      "listener_called": true,
+      "frame": "observed",
+      "visual": {
+       "scene": "detail",
+       "non_black_ratio": 1,
+       "center_non_black_ratio": 1,
+       "luma_mean": 64,
+       "luma_std": 48.4,
+       "effective_pixel_ratio": 2
+      }
+     },
+     {
+      "scene": "feed",
+      "before": {
+       "width": 390,
+       "height": 844
+      },
+      "viewport": {
+       "width": 390,
+       "height": 761
+      },
+      "canvas": {
+       "width": 780,
+       "height": 1522
+      },
+      "listener_called": true,
+      "frame": "observed",
+      "visual": {
+       "scene": "feed-return",
+       "non_black_ratio": 1,
+       "center_non_black_ratio": 1,
+       "luma_mean": 59.7,
+       "luma_std": 53.2,
+       "effective_pixel_ratio": 2
+      }
+     },
+     {
+      "scene": "detail",
+      "before": {
+       "width": 390,
+       "height": 761
+      },
+      "viewport": {
+       "width": 390,
+       "height": 844
+      },
+      "canvas": {
+       "width": 780,
+       "height": 1688
+      },
+      "listener_called": true,
+      "frame": "observed",
+      "visual": {
+       "scene": "reenter-detail",
+       "non_black_ratio": 1,
+       "center_non_black_ratio": 1,
+       "luma_mean": 63.7,
+       "luma_std": 48,
+       "effective_pixel_ratio": 2
+      }
+     }
+    ],
+    "steps": [
+     {
+      "id": "feed-enter-detail",
+      "name": "点击自绘入口进入60秒挑战详情页",
+      "scene": "feed",
+      "status": "passed",
+      "stage": "complete",
+      "locator": "canvas_point",
+      "dispatch": "sent",
+      "sent_events": 2,
+      "point": {
+       "x": 592,
+       "y": 624.1300701904296
+      },
+      "observed": {
+       "scene_after": "detail"
+      }
+     },
+     {
+      "id": "feed-return-reenter",
+      "name": "返回 Feed 后再次点击自绘入口",
+      "scene": "feed-return",
+      "status": "passed",
+      "stage": "complete",
+      "locator": "canvas_point",
+      "dispatch": "sent",
+      "sent_events": 2,
+      "point": {
+       "x": 592,
+       "y": 624.1300701904296
+      },
+      "observed": {
+       "scene_after": "detail"
+      }
+     }
+    ],
+    "visuals": [
+     {
+      "scene": "feed",
+      "non_black_ratio": 1,
+      "center_non_black_ratio": 1,
+      "luma_mean": 59.6,
+      "luma_std": 53.2,
+      "effective_pixel_ratio": 2
+     },
+     {
+      "scene": "detail",
+      "non_black_ratio": 1,
+      "center_non_black_ratio": 1,
+      "luma_mean": 64,
+      "luma_std": 48.4,
+      "effective_pixel_ratio": 2
+     },
+     {
+      "scene": "feed-return",
+      "non_black_ratio": 1,
+      "center_non_black_ratio": 1,
+      "luma_mean": 59.7,
+      "luma_std": 53.2,
+      "effective_pixel_ratio": 2
+     },
+     {
+      "scene": "reenter-detail",
+      "non_black_ratio": 1,
+      "center_non_black_ratio": 1,
+      "luma_mean": 63.7,
+      "luma_std": 48,
+      "effective_pixel_ratio": 2
+     }
+    ],
+    "evidence": [
+     "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-2-feed-init-2644507135.png",
+     "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-2-feed-first-screen.png",
+     "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-2-action-01-3943326625.png",
+     "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-2-detail-174803930.png",
+     "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-2-feed-return-4247255756.png",
+     "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-2-action-02-298963176.png",
+     "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\preview-roundtrip\\dpr-2-reenter-detail-2819899861.png"
+    ]
+   }
+  ]
+ }
+}

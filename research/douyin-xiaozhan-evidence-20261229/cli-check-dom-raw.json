@@ -1,0 +1,152 @@
+{
+ "ok": false,
+ "stage": "check",
+ "project": "C:\\Users\\WIN10\\AppData\\Local\\Temp\\fruit-pop-dom-check-20261229",
+ "kind": "h5",
+ "engine": "H5",
+ "name": "Fruit Pop Lab — FreePlay Hub",
+ "orientation": "portrait",
+ "width": 720,
+ "height": 1560,
+ "files": 1,
+ "bytes": 10962,
+ "uses_sdk": true,
+ "errors": [
+  {
+   "rule": "common.runtime-audio",
+   "file": "dy-web-game.js",
+   "line": 82,
+   "message": "转换后的产物仍含运行时音频生成或处理，不能打包或上传。静态发现运行时音频生成或处理（createOscillator）。请核对实际调用并改为播放预制音频资源",
+   "fix": "在构建前离线渲染原音效或处理后的音轨，导出为包内 44.1 kHz MP3；运行时按原事件播放文件或已解码的文件缓冲，保留暂停、循环和切页行为"
+  },
+  {
+   "rule": "package.feed-ready-missing",
+   "file": "game.js",
+   "line": 0,
+   "message": "Feed 启动链缺少 SDK 首屏就绪调用：请在首屏绘制完成且交互可用后调用 dy.deferFeedReady() 返回的回调，或使用独立 SDK 的 dy.reportFirstSceneReady(ms)",
+   "fix": "在 Feed 首屏绘制完成且交互可用后调用 SDK Ready"
+  }
+ ],
+ "warnings": [
+  {
+   "rule": "h5.dom-text",
+   "file": "index.html",
+   "line": 17,
+   "message": "往页面元素上写文字：互动内容容器里只显示画布，这些文字不会显示（第 17、21、26、27、28 行等，共 7 处）",
+   "fix": "用画布绘制可见内容和控件，用画布命中区调用原有操作"
+  },
+  {
+   "rule": "h5.local-storage",
+   "file": "index.html",
+   "line": 17,
+   "message": "用 localStorage 存数据：只留在这台设备上，最高分、关卡这类跨次进度要走 dy 云存档（第 17、28 行，共 2 处）",
+   "fix": "按 dy.md「云存档」改用 dy.loadArchive()、dy.saveArchive()；只是本次运行的临时状态可以不改"
+  },
+  {
+   "rule": "h5.dom-size",
+   "file": "index.html",
+   "line": 26,
+   "message": "按页面元素的尺寸定画布或布局：互动内容里只有画布，页面元素没有布局，尺寸都是 0，画面会是黑的或挤成一团",
+   "fix": "画布和布局按 window.innerWidth、innerHeight 算，窗口变化听 resize 事件"
+  },
+  {
+   "rule": "h5.dom-control",
+   "file": "index.html",
+   "line": 30,
+   "message": "网页控件 #sound 绑定了操作，转换后无法在屏幕画布上点击",
+   "fix": "把控件绘制到画布上，用画布的点击命中区调用原有动作"
+  },
+  {
+   "rule": "h5.orientation",
+   "file": "index.html",
+   "line": 0,
+   "message": "没有声明横竖屏，按竖屏处理",
+   "fix": "在 index.html 里设置 <meta name=\"openplay-orientation\" content=\"portrait\">"
+  },
+  {
+   "rule": "h5.dom-content",
+   "file": "index.html",
+   "line": 0,
+   "message": "页面里有画布以外的内容（header.site-header、nav.nav、a.logo、文字「Free」、文字「Play」、文字「Hub」）：互动内容容器里只显示画布，这些不会显示、也点不到",
+   "fix": "用画布绘制可见内容和控件，用画布命中区调用原有操作"
+  },
+  {
+   "rule": "common.runtime-audio",
+   "file": "index.html",
+   "line": 25,
+   "message": "静态发现运行时音频生成或处理（createOscillator）。请核对实际调用并改为播放预制音频资源",
+   "fix": "在构建前离线渲染原音效或处理后的音轨，导出为包内 44.1 kHz MP3；运行时按原事件播放文件或已解码的文件缓冲，保留暂停、循环和切页行为"
+  },
+  {
+   "rule": "api.runtime-coverage",
+   "file": "",
+   "line": 0,
+   "message": "runtime：启动 API 覆盖未完成：前置校验未通过，未执行宿主启动探针",
+   "fix": "按 sdk/policy/ 当前合同修改调用，保留能力探测与降级，并在目标设备验证"
+  }
+ ],
+ "timings": {
+  "source_check_ms": 13,
+  "convert_ms": 99,
+  "validate_ms": 134,
+  "zip_ms": 0
+ },
+ "next": "照 errors 里的规则编号、文件、行号、改法改工程，改完再执行同一条命令；复核 api_compatibility 的覆盖缺口与不确定调用，再进行真机验收",
+ "container": {
+  "api_policy_version": 4,
+  "policy_sha256": "671cd6fa09b4c7151dcf8a7edfdc9faf4cdfb3a36d246c8ba4badae5eac968d1",
+  "status": "skipped",
+  "environment": "node-vm",
+  "device_validation": "not_verified",
+  "language_policy_version": 1,
+  "coverage": "",
+  "skipped": true,
+  "reason": "前置校验未通过，未执行宿主启动探针",
+  "booted": false,
+  "ready_7001": false,
+  "feed_frames": 0,
+  "detail_frames": 0,
+  "draw_calls": 0,
+  "platform_ready": false,
+  "leaked_blob_files": 0,
+  "detail_triggered": false
+ },
+ "api_compatibility": {
+  "status": "requires_review",
+  "api_policy_version": 4,
+  "policy_sha256": "671cd6fa09b4c7151dcf8a7edfdc9faf4cdfb3a36d246c8ba4badae5eac968d1",
+  "evidence_snapshot": "2026-12-03",
+  "profile": "h5",
+  "target": "mobile",
+  "device_validation": "not_verified",
+  "static": {
+   "status": "incomplete",
+   "files_checked": 2,
+   "files_excluded": 1
+  },
+  "runtime": {
+   "status": "skipped",
+   "environment": "node-vm",
+   "reason": "前置校验未通过，未执行宿主启动探针"
+  },
+  "findings": [
+   {
+    "rule": "api.runtime-coverage",
+    "severity": "warning",
+    "decision": "requires_review",
+    "path": "runtime",
+    "operation": "probe",
+    "message": "启动 API 覆盖未完成：前置校验未通过，未执行宿主启动探针",
+    "evidence": [
+     "runtime"
+    ]
+   }
+  ],
+  "total_findings": 1,
+  "limitations": [
+   "未执行代码分支、跨模块类型流、参数数值与移动真机环境未经验证",
+   "静态扫描不推导完整 DOM 合同；启动采样不代表全流程玩法或设备出画"
+  ]
+ },
+ "device_validation": "not_verified"
+}

@@ -1,0 +1,225 @@
+{
+  "startedAt": "2026-12-29T08:37:06.156Z",
+  "init": {
+    "scene": "detail",
+    "score": 0,
+    "displayTime": 60,
+    "playing": false
+  },
+  "pops": [
+    {
+      "step": 1,
+      "groupLen": 5,
+      "combo": 1,
+      "expectedGain": 250,
+      "actualGain": 250,
+      "ok": true,
+      "score": 250
+    },
+    {
+      "step": 2,
+      "groupLen": 5,
+      "combo": 2,
+      "expectedGain": 500,
+      "actualGain": 500,
+      "ok": true,
+      "score": 750
+    },
+    {
+      "step": 3,
+      "groupLen": 4,
+      "combo": 3,
+      "expectedGain": 480,
+      "actualGain": 480,
+      "ok": true,
+      "score": 1230
+    },
+    {
+      "step": 4,
+      "groupLen": 4,
+      "combo": 4,
+      "expectedGain": 640,
+      "actualGain": 640,
+      "ok": true,
+      "score": 1870
+    },
+    {
+      "step": 5,
+      "groupLen": 4,
+      "combo": 5,
+      "expectedGain": 800,
+      "actualGain": 800,
+      "ok": true,
+      "score": 2670
+    },
+    {
+      "step": 6,
+      "groupLen": 5,
+      "combo": 6,
+      "expectedGain": 1250,
+      "actualGain": 1250,
+      "ok": true,
+      "score": 3920
+    }
+  ],
+  "formulaAllMatched": true,
+  "shuffleCheck": {
+    "beforeScore": 3920,
+    "afterScore": 3820,
+    "delta": -100,
+    "message": "已重排棋盘（-100分）",
+    "passed": true
+  },
+  "soundToggleCheck": {
+    "offState": false,
+    "onState": true,
+    "loadErrors": 0,
+    "passed": true
+  },
+  "pauseResumeCheck": {
+    "timeBeforeHide": 56.494,
+    "timeAfter3sHide": 56.477,
+    "driftSec": 0.017,
+    "timeAfter1_2sResume": 55.277,
+    "pausedMsg": "已暂停，返回继续",
+    "resumedMsg": "欢迎回来，继续挑战！",
+    "passed": true
+  },
+  "fpsCheck": {
+    "measuredFps": 60.5,
+    "windowSec": 2,
+    "passed": true
+  },
+  "timelineSamples": [
+    {
+      "wallElapsedSec": 0,
+      "timeLeft": 53.26,
+      "displayTime": 54,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 5,
+      "timeLeft": 48.244,
+      "displayTime": 49,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 10,
+      "timeLeft": 43.227,
+      "displayTime": 44,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 15.1,
+      "timeLeft": 38.211,
+      "displayTime": 39,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 20.1,
+      "timeLeft": 33.195,
+      "displayTime": 34,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 25.1,
+      "timeLeft": 28.195,
+      "displayTime": 29,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 30.1,
+      "timeLeft": 23.178,
+      "displayTime": 24,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 35.1,
+      "timeLeft": 18.162,
+      "displayTime": 19,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 40.1,
+      "timeLeft": 13.162,
+      "displayTime": 14,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 45.1,
+      "timeLeft": 8.162,
+      "displayTime": 9,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 50.1,
+      "timeLeft": 3.146,
+      "displayTime": 4,
+      "playing": true,
+      "ended": false
+    },
+    {
+      "wallElapsedSec": 53.4,
+      "timeLeft": 0,
+      "displayTime": 0,
+      "playing": false,
+      "ended": true
+    }
+  ],
+  "settlement": {
+    "playing": false,
+    "ended": true,
+    "timeLeft": 0,
+    "score": 3820,
+    "best": 3920,
+    "message": "时间到！本局得分 3820",
+    "passed": true
+  },
+  "restartCheck": {
+    "playing": true,
+    "ended": false,
+    "score": 0,
+    "displayTime": 60,
+    "best": 3920,
+    "passed": true
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "assetSummary": {
+    "totalRequests": 26,
+    "okCount": 24,
+    "failedCount": 2,
+    "mp3Loaded": 10,
+    "ttfLoaded": true,
+    "configJsonLoaded": true,
+    "failedAssets": [
+      {
+        "path": "favicon.ico",
+        "status": 404
+      },
+      {
+        "path": "favicon.ico",
+        "status": 404
+      }
+    ]
+  },
+  "screenshots": {
+    "start": "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\test-60s\\60s-01-start.png",
+    "midCombo": "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\test-60s\\60s-02-mid-combo.png",
+    "settlement": "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\test-60s\\60s-03-settlement.png",
+    "restarted": "C:\\Users\\WIN10\\douyin-adapt-fruit-pop-20261229-logs\\test-60s\\60s-04-restarted.png"
+  },
+  "finishedAt": "2026-12-29T08:38:10.231Z",
+  "overallPassed": true
+}
